@@ -1,0 +1,25 @@
+{
+ "dateLabel": "12/7（月）",
+ "released": "2026/12/1",
+ "status": "提供中",
+ "plans": "全プラン",
+ "hook": [
+  "Apple Watchで",
+  "Claudeが使える"
+ ],
+ "what": [
+  "手首のApple Watchから",
+  "Claudeを使えるように"
+ ],
+ "steps": [
+  "iPhoneのClaudeアプリを最新にする",
+  "Apple WatchでClaudeを開く",
+  "話しかけて質問する"
+ ],
+ "forWho": [
+  "スマホを出さずに",
+  "さっと聞きたい人に"
+ ],
+ "caution": "詳しい使い方は公式の案内で確認してください",
+ "source": "claude.com/changelog"
+}

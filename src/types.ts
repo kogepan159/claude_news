@@ -1,0 +1,25 @@
+export type Feature = {
+  dateLabel: string;          // 投稿日 例 "12/7（月）"
+  released: string;           // 公開日 例 "2026/12/1"
+  status: string;             // "提供中" / "ベータ" など
+  plans: string;              // 対象 例 "全プラン" / "Team・Enterprise"
+  hook: string[];             // 冒頭の大きな2行
+  what: string[];             // 何ができる？ 2〜3行
+  steps: string[];            // 使い方・ポイント 3つ
+  forWho: string[];           // こんな人に 2行
+  caution?: string;           // 注意（地域・ベータなど）
+  source: string;             // 出典の表示用 例 "claude.com/changelog"
+  book?: {title: string; note: string}; // 関連本（あれば #PR を出す）
+};
+export const sample: Feature = {
+  dateLabel: '12/7（月）',
+  released: '2026/12/1',
+  status: '提供中',
+  plans: '全プラン',
+  hook: ['Apple Watchで', 'Claudeが使える'],
+  what: ['手首のApple Watchから', 'Claudeを使えるように'],
+  steps: ['iPhoneのClaudeアプリを最新にする', 'Apple WatchでClaudeを開く', '話しかけて質問する'],
+  forWho: ['スマホを出さずに', 'さっと聞きたい人に'],
+  caution: '詳しい使い方は公式の案内で確認してください',
+  source: 'claude.com/changelog',
+};

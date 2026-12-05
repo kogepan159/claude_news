@@ -1,0 +1,16 @@
+[
+  {"date": "2026-12-01", "feature": "Apple WatchでClaudeが使える（全プラン）"},
+  {"date": "2026-12-01", "feature": "Claude DesignがClaudeの中に統合（単独サイトは12/14終了）"},
+  {"date": "2026-11-24", "feature": "アーティファクトをデスクトップアプリとしてインストール（ベータ）"},
+  {"date": "2026-11-30", "feature": "auto-connect：対応アプリに初回利用時に自動接続（正式提供）"},
+  {"date": "2026-11-12", "feature": "Gmailの添付ファイルを読んで作業できる"},
+  {"date": "2026-11-13", "feature": "プロジェクトのスレッドをリンクで共有（ベータ）"},
+  {"date": "2026-11-24", "feature": "MCPサーバーが自分のスキルを配れる（ベータ）"},
+  {"date": "2026-11-20", "feature": "プラグイン・スキル・コネクタが1つのPluginsページに"},
+  {"date": "2026-11-24", "feature": "Claude CodeのSecurityプラグインが検出結果を仕分け（ベータ）"},
+  {"date": "2026-11-24", "feature": "Claude Sonnet 4.6 が12/8にモデル選択から外れる"},
+  {"date": "2026-11-13", "feature": "デスクトップアプリでClaude Codeのテーマを変えられる"},
+  {"date": "2026-11-24", "feature": "モバイルアプリでクイズ・翻訳・リンクのカードが表示される"},
+  {"date": "2026-11-24", "feature": "モバイルで月ごとのふり返り（monthly recap）が正式提供"},
+  {"date": "2026-11-12", "feature": "Claude Meetings がGoogle Meetでベータ"}
+]

@@ -1,17 +1,28 @@
 # claude_news
 
-Claude の新機能を毎日10秒の縦長動画で紹介する「Claude新機能ショート」。
+Claude の新機能を毎日1つ紹介する縦長ショート動画と画像を、Remotion で作るプロジェクトです（個人の解説で、Anthropic の公式ではありません）。
 
-- サイト: https://kogepan159.github.io/claude_news/
-- 毎日のタスクの手順: [TASK_PROMPT.md](TASK_PROMPT.md)
+## 使い方
 
-## しくみ
-1. 毎朝のタスクが新機能を1つ選び、`docs/shorts/<日付>.json` を書いてプッシュする。
-2. `pages` ワークフローが `scripts/build.py` で動画（無音版・BGM付き版）を作り、`docs/` を GitHub Pages に公開する。
-3. タスクが公開された動画の URL を使って、Buffer（TikTok・Instagram・X）と Metricool（YouTube ショート）に予約する。
-
-## 動画をローカルで作る
 ```bash
-pip install pillow numpy scipy   # ffmpeg と Noto Sans CJK JP フォントも必要
-python3 scripts/build.py
+npm ci
+node scripts/render.mjs data/sample.json out/sample
 ```
+
+- `out/sample/short.mp4`（1080×1920・19秒・無音）と `card_01.png`〜`card_03.png`（1080×1350）ができます。
+- BGM 付きにするときは `TASK_PROMPT.md` の「3. Remotion で書き出す」を参照してください。
+- 見た目の調整は `npm run studio` で Remotion Studio を開きます。
+
+## ファイル
+
+| パス | 内容 |
+|---|---|
+| `src/Short.tsx` | 縦長動画（冒頭→何ができる→使い方→こんな人に→締め） |
+| `src/Card.tsx` | X・Instagram 用の静止画（表紙・使い方・こんな人に） |
+| `src/types.ts` | 台本（feature.json）の型 |
+| `scripts/render.mjs` | 動画と画像の書き出し |
+| `scripts/make_bgm.py` | オリジナル BGM の合成 |
+| `data/covered.json` | 取り上げ済みの機能 |
+| `data/backlog.json` | 題材の候補（2026-12-06 時点） |
+| `docs/` | GitHub Pages（SNS 予約用の動画・画像の公開場所） |
+| `TASK_PROMPT.md` | 毎朝のスケジュール済みタスクの指示文 |

@@ -1,6 +1,4 @@
-out/
 node_modules/
-docs/videos/
-__pycache__/
-*.pyc
+out/
+*.wav
 .DS_Store
