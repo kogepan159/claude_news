@@ -10,6 +10,7 @@ SHORTS = os.path.join(ROOT, "docs", "shorts")
 VIDEOS = os.path.join(ROOT, "docs", "videos")
 SCRIPTS = os.path.join(ROOT, "scripts")
 os.makedirs(VIDEOS, exist_ok=True)
+os.makedirs(SHORTS, exist_ok=True)
 
 
 def digest(path):

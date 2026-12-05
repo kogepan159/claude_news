@@ -32,6 +32,19 @@ jobs:
           restore-keys: videos-
       - name: Render videos
         run: python3 scripts/build.py
+      - name: Render sample (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir -p sample
+          python3 scripts/make_video.py scripts/example.json sample/example.mp4
+          for s in 0 1.5 4 7 9.5; do ffmpeg -loglevel error -y -ss $s -i sample/example.mp4 -frames:v 1 -vf scale=300:-1 sample/f_$s.png; done
+          ffmpeg -loglevel error -y -i sample/f_0.png -i sample/f_1.5.png -i sample/f_4.png -i sample/f_7.png -i sample/f_9.5.png -filter_complex hstack=5 sample/sheet.png
+      - name: Upload sample
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample
+          path: sample
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
