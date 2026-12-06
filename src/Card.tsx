@@ -4,7 +4,7 @@ import {Feature} from './types';
 import {C, SANS} from './theme';
 import {fit, Chip} from './parts';
 
-type P = Feature & {page: 'cover' | 'steps' | 'end'};
+type P = Feature & {page: 'cover' | 'steps' | 'end' | 'news'};
 
 const Frame: React.FC<{d: Feature; children: React.ReactNode}> = ({d, children}) => (
   <AbsoluteFill style={{background: C.paper, fontFamily: SANS, color: C.ink,
@@ -52,6 +52,22 @@ export const Card: React.FC<P> = (p) => {
           ))}
         </div>
         {p.caution && <div style={{marginTop: 40, fontSize: fit(p.caution, 38, 940), color: C.mute, fontWeight: 700}}>※{p.caution}</div>}
+      </div>
+    </Frame>
+  );
+  if (p.page === 'news') return (
+    <Frame d={p}>
+      <div style={{position: 'absolute', top: 200, left: 70, right: 70}}>
+        <Pill t="今日のClaudeニュース" />
+        <div style={{marginTop: 40, display: 'flex', flexDirection: 'column', gap: 30}}>
+          {(p.news ?? []).slice(0, 2).map((n, i) => (
+            <div key={i} style={{background: C.card, border: `4px solid ${C.ink}`, borderRadius: 26, padding: '28px 34px'}}>
+              <div style={{fontSize: fit(n.title, 58, 870), fontWeight: 900, lineHeight: 1.3, whiteSpace: 'nowrap'}}>{n.title}</div>
+              <div style={{marginTop: 10, fontSize: fit(n.note, 40, 870), fontWeight: 700, color: C.mute, lineHeight: 1.4, whiteSpace: 'nowrap'}}>{n.note}</div>
+              <div style={{marginTop: 12, fontSize: 30, fontWeight: 800, color: C.accent}}>出典：{n.source}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </Frame>
   );

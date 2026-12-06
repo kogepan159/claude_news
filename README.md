@@ -17,12 +17,13 @@ node scripts/render.mjs data/sample.json out/sample
 
 | パス | 内容 |
 |---|---|
-| `src/Short.tsx` | 縦長動画（冒頭→何ができる→使い方→こんな人に→締め） |
-| `src/Card.tsx` | X・Instagram 用の静止画（表紙・使い方・こんな人に） |
+| `src/Short.tsx` | 縦長動画（冒頭→何ができる→使い方→こんな人に→今日のニュース→締め） |
+| `src/Card.tsx` | X・Instagram 用の静止画（表紙・使い方・こんな人に・ニュース） |
 | `src/types.ts` | 台本（feature.json）の型 |
 | `scripts/render.mjs` | 動画と画像の書き出し |
 | `scripts/make_bgm.py` | オリジナル BGM の合成 |
 | `data/covered.json` | 取り上げ済みの機能 |
+| `data/news_covered.json` | 取り上げ済みのニュース |
 | `data/backlog.json` | 題材の候補（2026-12-06 時点） |
 | `docs/` | GitHub Pages（SNS 予約用の動画・画像の公開場所） |
 | `TASK_PROMPT.md` | 毎朝のスケジュール済みタスクの指示文 |

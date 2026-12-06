@@ -10,6 +10,13 @@ export type Feature = {
   caution?: string;           // 注意（地域・ベータなど）
   source: string;             // 出典の表示用 例 "claude.com/changelog"
   book?: {title: string; note: string}; // 関連本（あれば #PR を出す）
+  news?: News[];              // 今日のClaudeニュース（0〜2本）
+};
+export type News = {
+  title: string;              // 見出し（全角16文字程度まで）
+  note: string;               // 一言（全角20文字程度まで）
+  source: string;             // 出どころの表示名 例 "Anthropic" / "The Verge"
+  url?: string;               // 記事の URL（画面には出さない）
 };
 export const sample: Feature = {
   dateLabel: '12/7（月）',

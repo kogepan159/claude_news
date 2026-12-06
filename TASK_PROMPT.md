@@ -1,8 +1,8 @@
-GitHub リポジトリ kogepan159/claude_news で、Claude の最新機能を1つ選んで紹介する縦長動画（Remotion）と画像を作り、ホームページ（GitHub Pages）に置いて、Buffer で Instagram（リール 12:00）・TikTok（動画 14:00）・X（画像＋投稿文 14:00）、Metricool で YouTube ショート（18:00）に、実行日（JST）の公開で予約する毎朝のタスクです。日本語で行ってください。
+GitHub リポジトリ kogepan159/claude_news で、Claude の最新機能を1つ選んで紹介する縦長動画（Remotion）と画像を作り、ホームページ（GitHub Pages）に置いて、Buffer で Instagram（リール 12:00）・TikTok（動画 14:00）・X（画像＋投稿文 14:00）、Metricool で YouTube ショート（18:00）に、実行日（JST）の公開で予約する毎朝のタスクです。動画・画像・説明欄には「今日のClaudeニュース」を2本入れ、X だけはニュースを別の投稿（20:00）にします。日本語で行ってください。
 
 ## 期間
 - 2026-12-07 から 2026-12-20 まで毎日1本（14本）。実行日が 2026-12-21 以降なら何も作らず、「2週間の試行が終わりました。アプリの『スケジュール済み』からこのタスクを止めてください」と報告と PushNotification で知らせて終わる。
-- `data/YYYYMMDD.json`（YYYYMMDD は実行日）がすでにあれば、その日の分は作成済み。1〜5 は飛ばし、6 の予約が4つともそろっているかだけ確かめて（足りないものだけ予約する）、7 に進む。
+- `data/YYYYMMDD.json`（YYYYMMDD は実行日）がすでにあれば、その日の分は作成済み。1〜5 は飛ばし、6 の予約がそろっているか（4つ。台本に news があれば X のニュース投稿を足して5つ）だけ確かめて（足りないものだけ予約する）、7 に進む。
 
 ## 準備
 1. この Mac の clone `/Users/junyakengo/Documents/GitHub/claude_news` で作業する。`git checkout main && git pull --ff-only origin main` で最新にする。できなければ何も作らず、報告と PushNotification で知らせて終わる。
@@ -17,6 +17,14 @@ GitHub リポジトリ kogepan159/claude_news で、Claude の最新機能を1�
 3. 選んだ機能の詳しい公式ページ（changelog の項目からリンクされた claude.com・support.claude.com・anthropic.com・docs の記事）を WebFetch で読む。**台本に書く事実（何ができるか、使い方、対象プラン、ベータかどうか、地域の制限、公開日）はすべてこの公式ページに書いてあることだけにする。** 書いていない操作手順を想像で作らない。手順が書いていなければ、steps は「ポイント3つ」（公式に書いてある事実）にする。
 4. 公式ページが読めない、または内容がはっきりしないときは、その機能を飛ばして次の候補にする。
 
+## 1b. 今日のClaudeニュースを2本選ぶ
+1. WebSearch（standard）と WebFetch で、直近3日（なければ7日）の Claude・Anthropic に関するニュースを探す。出どころは次のどちらでもよい。
+   - 公式：https://www.anthropic.com/news 、https://claude.com/blog
+   - ニュースサイト：署名や編集部のある報道機関・IT メディアの記事（例：ITmedia、日経クロステック、Impress Watch、TechCrunch、The Verge、Reuters、Bloomberg など）
+2. 次は選ばない：今日の機能（1 で選んだもの）と同じ話題、`data/news_covered.json` にある話題、噂・リーク・匿名情報だけの記事、まとめサイト・個人ブログ・SNS の投稿、他社製品が主で Claude が脇役の記事。
+3. 選んだ記事を WebFetch で読み、**見出しと一言は記事に書いてある事実だけで書く**（数字・日付・社名は記事のとおり）。「〜と報じた」など、報道であることが分かる書き方にしてよい。記事が読めないときは別の記事にする。
+4. 良いニュースが1本しかなければ1本、なければ news は入れない（無理に作らない）。
+
 ## 2. 台本 feature.json を書く
 `data/YYYYMMDD.json`（YYYYMMDD は実行日）に、`src/types.ts` の Feature 型どおりに書く。
 - `dateLabel`: 実行日 `M/D（曜）`
@@ -29,6 +37,7 @@ GitHub リポジトリ kogepan159/claude_news で、Claude の最新機能を1�
 - `forWho`: こんな人に 2行
 - `caution`: ベータ・地域・プランの制限など、誤解を防ぐ一言（なければ「詳しくは公式の案内で確認してください」）
 - `source`: 表示用の出典（例 `claude.com/changelog`）
+- `news`（任意、0〜2本）: `[{"title": 見出し（全角16文字程度まで）, "note": 一言（全角20文字程度まで）, "source": 出どころの表示名（例「Anthropic」「ITmedia」）, "url": 記事の URL}]`
 - `book`（任意）: kogepan159/book_search の `[X投稿]` issue のうち、書名に Claude を含む本があれば `{"title": 短い書名, "note": 💡の一行を短く}`。なければ入れない。book_search にアクセスできなければ入れない。
 
 ## 3. Remotion で書き出す
@@ -39,8 +48,8 @@ python3 scripts/make_bgm.py out/YYYYMMDD/bgm.wav $D
 ffmpeg -loglevel error -y -i out/YYYYMMDD/short.mp4 -i out/YYYYMMDD/bgm.wav -map 0:v -map 1:a -c:v copy \
   -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 44100 -shortest out/YYYYMMDD/short_bgm.mp4
 ```
-- `out/YYYYMMDD/short.mp4`（無音）、`short_bgm.mp4`（BGM付き）、`card_01.png`〜`card_03.png`（1080×1350）ができる。
-- 0・4.5・10.5・14.5・18 秒のフレームと画像3枚を書き出して横に並べ、Read で目視する。文字のはみ出し・欠け・重なりがあれば、台本の文言を短くして書き出し直す。
+- `out/YYYYMMDD/short.mp4`（無音）、`short_bgm.mp4`（BGM付き）、`card_01.png`〜`card_03.png`（1080×1350）ができる。news があれば `card_04.png`（ニュース）もでき、動画は 19 秒から 24 秒になる（「こんな人に」のあと 16〜21 秒がニュース）。
+- 0・4.5・10.5・14.5 秒と、news があれば 18・22.5 秒、なければ 18 秒のフレーム、それと画像を書き出して横に並べ、Read で目視する。文字のはみ出し・欠け・重なりがあれば、台本の文言を短くして書き出し直す。
 - ブラウザは Remotion が自動で用意する Chrome Headless Shell を使う（初回はダウンロードが入る）。
 
 ## 4. 投稿文を作る
@@ -58,10 +67,14 @@ ffmpeg -loglevel error -y -i out/YYYYMMDD/short.mp4 -i out/YYYYMMDD/bgm.wav -map
   ※{caution}
   出典：{source}
 
+  📰 今日のClaudeニュース
+  ・{news1.title}（{news1.source}）
+  ・{news2.title}（{news2.source}）
+
   毎日1つ、Claudeの新機能を解説しています。フォローで見逃さない！
   #Claude #ClaudeAI #生成AI #AI活用 #{機能に合うタグ}
   ```
-  - ハッシュタグは合計5個まで。URL は入れない。
+  - ハッシュタグは合計5個まで。URL は入れない。news がなければ「📰 今日のClaudeニュース」のまとまりごと消す（1本なら1行だけ）。
   - `book` があるときは、1行目の先頭に `#PR ` を付け、「📚 もっと学ぶなら：{書名}（購入はプロフィールのWebサイトから）」と「※Amazonアソシエイトのリンクを含みます」を出典の下に足す（ハッシュタグは `#PR` を含めて5個まで）。
 - **x_post.txt**（X、280 以内）:
   ```text
@@ -78,20 +91,36 @@ ffmpeg -loglevel error -y -i out/YYYYMMDD/short.mp4 -i out/YYYYMMDD/bgm.wav -map
   ```
   - `book` があり、その本の Amazon URL（book_search の issue の投稿文にあるもの、そのまま）を入れるときは、先頭に `#PR `、末尾に「※Amazonアソシエイトのリンクを含みます」と `#PR` を入れる。入らなければ本は X に入れない。
   - 文字数は book-sns-daily-video スキルと同じ数え方（全角2・半角1・URL 23）でスクリプトで数え、280 を超えたら steps を短くする。
+- **x_news.txt**（X のニュース投稿、news があるときだけ。280 以内）:
+  ```text
+  📰 今日のClaudeニュース（{M/D}）
+
+  ① {news1.title}
+  {news1.note}（{news1.source}）
+  {news1.url}
+
+  ② {news2.title}
+  {news2.note}（{news2.source}）
+  {news2.url}
+
+  #Claude #生成AI
+  ```
+  - 数え方は x_post.txt と同じ。280 を超えたら note を短くし、それでも超えるなら note を消す。
 - **YouTube タイトル**: `【Claude新機能】{hook を1行に} #Shorts`（全体50文字程度まで。誇大表現なし）
 
 ## 5. ホームページに置く
-1. `out/YYYYMMDD/short_bgm.mp4` と `card_01.png`〜`card_03.png` を `docs/media/YYYYMMDD/` にコピーし、`data/YYYYMMDD.json` と、`data/covered.json` に `{"date": 実行日, "feature": 機能名, "source": 公式URL}` を追加したものと一緒に main に commit して push する（例 `media: Claude新機能 YYYY-MM-DD`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。
+1. `out/YYYYMMDD/short_bgm.mp4` と `card_01.png`〜`card_03.png`（あれば `card_04.png`）を `docs/media/YYYYMMDD/` にコピーし、`data/YYYYMMDD.json` と、`data/covered.json` に `{"date": 実行日, "feature": 機能名, "source": 公式URL}` を、`data/news_covered.json` に各ニュースの `{"date": 実行日, "title": 見出し, "source": 出どころ, "url": 記事URL}` を追加したものと一緒に main に commit して push する（例 `media: Claude新機能 YYYY-MM-DD`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。
 2. `gh api 'repos/kogepan159/claude_news/actions/runs?per_page=5'` で pages ワークフローがこのコミットで success になるのを待つ（最大5分）。公開URL: `https://kogepan159.github.io/claude_news/media/YYYYMMDD/short_bgm.mp4`、画像は `.../media/YYYYMMDD/card_01.png`。success にならなければ SNS には送らず、報告と PushNotification で知らせる。
 
 ## 6. 予約（実行日の公開。すべて自動で予約する）
 Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94b00d9631`、TikTok `6af618f962b70b94b00d9985`、X `6af618d962b70b94b00d9878`）と Metricool（blogId `8094465`、Asia/Tokyo）のツールは ToolSearch で読み込む。ID が違えば get_account / list_channels / getBrandSettings で確認し、推測で作らない。
-- 公開日時（JST、実行日）: Instagram 12:00、TikTok 14:00、X 14:00、YouTube 18:00。すでに過ぎていたら、その SNS は実行時刻から1時間後に切り上げた時刻にする。
+- 公開日時（JST、実行日）: Instagram 12:00、TikTok 14:00、X 14:00、YouTube 18:00、X のニュース投稿 20:00。すでに過ぎていたら、その SNS は実行時刻から1時間後に切り上げた時刻にする。
 - 重なりの確認: 各チャンネルで同じ日の同じ時刻（±30分）にすでに予約があれば、今回の時刻を1時間後ろにずらす。
 - 二重送信の防止: 同じ動画・画像URLの投稿がすでにあれば送らない。
 1. Instagram: create_post（schedulingType "automatic"、mode "customScheduled"、dueAt、text=caption.txt、assets=[{"video":{"url":short_bgm.mp4 の公開URL}}]、metadata={"instagram":{"type":"reel","shouldShareToFeed":true}}）
 2. TikTok: create_post（同上、assets は動画、metadata={"tiktok":{"title":YouTube タイトルから「 #Shorts」を除いたもの}}）
 3. X: create_post（text=x_post.txt、assets=[{"image":{"url":card_01.png の公開URL,"metadata":{"altText":"Claude新機能 {機能名} の説明画像"}}}]）
+3b. X のニュース投稿（news があるときだけ）: create_post（text=x_news.txt、assets=[{"image":{"url":card_04.png の公開URL,"metadata":{"altText":"今日のClaudeニュース {M/D} の見出し2本"}}}]、dueAt は実行日 20:00）
 4. YouTube: Metricool の getScheduledPosts で同じタイトルの予約がないか確認してから createScheduledPost（blogId 8094465、date=`YYYY-MM-DDT18:00:00+09:00`、info は book_search の「book_search X下書き推敲・承認」タスクと同じ形の JSON。media=[short_bgm.mp4 の公開URL]、text=caption.txt、youtubeData.title=YouTube タイトル、type "short"、tags は「Claude, 生成AI, AI, 新機能」と機能名など4〜6個、category "SCIENCE_TECHNOLOGY"、madeForKids false）。
 5. エラーになったら、それ以上は試さず報告と PushNotification で知らせる。
 
@@ -100,6 +129,7 @@ Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94
 
 ## 報告
 - 選んだ機能（公開日・対象・公式URL）、hook、動画の長さ
-- 作ったファイル（short_bgm.mp4、card_01.png、caption.txt、x_post.txt）を SendUserFile で添える
+- 選んだニュース（見出し・出どころ・URL）。入れなかったときはその理由
+- 作ったファイル（short_bgm.mp4、card_01.png、card_04.png、caption.txt、x_post.txt、x_news.txt）を SendUserFile で添える
 - 各 SNS の予約結果（公開日時。ずらしたらそのこと）、または送らなかった理由
-PushNotification で「Claude新機能『{機能名}』を予約しました（IG12時・TikTok/X14時・YT18時）」または失敗の内容を1〜2行で知らせる。
+PushNotification で「Claude新機能『{機能名}』とニュース{本数}本を予約しました（IG12時・TikTok/X14時・YT18時・Xニュース20時）」または失敗の内容を1〜2行で知らせる。

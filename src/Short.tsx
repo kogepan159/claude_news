@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame, interpolate} from 'remotion';
 import {Feature} from './types';
-import {C, T} from './theme';
+import {C, T, NEWS_LEN} from './theme';
 import {Paper, Badge, Footer, Label, Lines, Chip, ease, fit} from './parts';
 
 const fadeOut = (f: number, end: number) => interpolate(f, [end - 8, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -76,6 +76,29 @@ const Note: React.FC<{d: Feature}> = ({d}) => {
   );
 };
 
+const NewsScene: React.FC<{d: Feature}> = ({d}) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{opacity: fadeOut(f, NEWS_LEN)}}>
+      <div style={{position: 'absolute', top: 300, bottom: 330, left: 70, right: 70, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+        <div><Label text="今日のClaudeニュース" o={ease(f, 0)} /></div>
+        <div style={{marginTop: 46, display: 'flex', flexDirection: 'column', gap: 34}}>
+          {(d.news ?? []).slice(0, 2).map((n, i) => {
+            const o = ease(f, 10 + i * 24);
+            return (
+              <div key={i} style={{opacity: o, transform: `translateY(${(1 - o) * 30}px)`, background: C.card, border: `4px solid ${C.ink}`, borderRadius: 26, padding: '28px 34px'}}>
+                <div style={{fontSize: fit(n.title, 62, 870), fontWeight: 900, lineHeight: 1.3, whiteSpace: 'nowrap'}}>{n.title}</div>
+                <div style={{marginTop: 10, fontSize: fit(n.note, 42, 870), fontWeight: 700, color: C.mute, lineHeight: 1.4, whiteSpace: 'nowrap'}}>{n.note}</div>
+                <div style={{marginTop: 12, fontSize: 32, fontWeight: 800, color: C.accent}}>出典：{n.source}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const End: React.FC<{d: Feature}> = ({d}) => {
   const f = useCurrentFrame();
   return (
@@ -96,7 +119,9 @@ const End: React.FC<{d: Feature}> = ({d}) => {
   );
 };
 
-export const Short: React.FC<Feature> = (d) => (
+export const Short: React.FC<Feature> = (d) => {
+  const extra = d.news && d.news.length ? NEWS_LEN : 0;
+  return (
   <AbsoluteFill>
     <Paper>
       <Badge dateLabel={d.dateLabel} showPR={!!d.book} />
@@ -104,8 +129,10 @@ export const Short: React.FC<Feature> = (d) => (
       <Sequence from={T.what[0]} durationInFrames={T.what[1] - T.what[0]}><What d={d} /></Sequence>
       <Sequence from={T.steps[0]} durationInFrames={T.steps[1] - T.steps[0]}><Steps d={d} /></Sequence>
       <Sequence from={T.note[0]} durationInFrames={T.note[1] - T.note[0]}><Note d={d} /></Sequence>
-      <Sequence from={T.end[0]} durationInFrames={T.end[1] - T.end[0]}><End d={d} /></Sequence>
+      {extra > 0 && <Sequence from={T.note[1]} durationInFrames={NEWS_LEN}><NewsScene d={d} /></Sequence>}
+      <Sequence from={T.end[0] + extra} durationInFrames={T.end[1] - T.end[0]}><End d={d} /></Sequence>
       <Footer source={d.source} />
     </Paper>
   </AbsoluteFill>
-);
+  );
+};
