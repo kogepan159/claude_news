@@ -99,7 +99,7 @@ NO_VOICE=1 node scripts/render.mjs data/{ID}.json out/{ID}
 
 ## 6. ホームページに置く
 1. `out/{ID}/short_bgm.mp4` と `card_01.png`〜`card_03.png` を `docs/media/{ID}/` にコピーする。`data/{ID}.json`、`data/covered.json` に `{"date": 検知日 YYYY-MM-DD, "id": ID, "feature": 機能名, "source": 公式URL}` を追加したもの、`data/seen.json` に `"action": "posted"` で追加したもの（1-2 で skipped にしたものも）と一緒に main に commit して push する（例 `media: Claude新機能 {ID}`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。
-2. 公開URL が `curl -sI` で 200 を返すまで、30 秒おきに確かめて待つ（GitHub Pages の公開に数分かかる。最大10分）。公開URL: `https://kogepan159.github.io/claude_news/media/{ID}/short_bgm.mp4`、画像は `.../media/{ID}/card_01.png`。だめなら SNS には送らず、報告で知らせる。
+2. push から 2 分待ってから（`sleep 120`）、WebFetch で画像の公開URL（card_01.png）を読み、ページが見つからない（404）ではないことを確かめる。まだなら 60 秒待って読み直す（GitHub Pages の公開に数分かかる。最大10回）（クラウドのシェルからは github.io に直接つながらないので curl は使わない。WebFetch はつながる。Mac で動かすときは `curl -sI` でもよい）。公開URL: `https://kogepan159.github.io/claude_news/media/{ID}/short_bgm.mp4`、画像は `.../media/{ID}/card_01.png`。だめなら SNS には送らず、報告で知らせる。
 
 ## 7. 予約（すべて自動で予約する）
 Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94b00d9631`、TikTok `6af618f962b70b94b00d9985`、X `6af618d962b70b94b00d9878`）と Metricool（blogId `8094465`、Asia/Tokyo）のツールは ToolSearch で読み込む。ID が違えば get_account / list_channels / getBrandSettings で確認し、推測で作らない。
