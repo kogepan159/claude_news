@@ -1,6 +1,6 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {C, NARR_DELAY} from './theme';
+import {NARR_DELAY} from './theme';
 import {fit} from './parts';
 
 // 読み上げ文を句点で区切る（長い文は、で区切る）
@@ -46,7 +46,7 @@ export const Subtitle: React.FC<{text: string; speech: number; bottom: number; s
   if (f < 0 || !cur) return null;
   return (
     <div style={{position: 'absolute', left: 60, right: 60, bottom, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: 'rgba(22,33,58,0.88)', color: C.white, fontSize: size, fontWeight: 800, lineHeight: 1.45,
+      <div style={{background: 'rgba(0,0,0,0.78)', border: '2px solid rgba(255,255,255,0.14)', color: '#FFFFFF', fontSize: size, fontWeight: 800, lineHeight: 1.45,
         padding: '14px 30px', borderRadius: 18, textAlign: 'center'}}>
         {twoLines(cur, lineChars).map((l, i) => <div key={i} style={{whiteSpace: 'nowrap', fontSize: fit(l, size, maxw)}}>{l}</div>)}
       </div>

@@ -1,8 +1,11 @@
 import type {Feature, SceneKey} from './types';
 
+// 黒背景の配色
+//   paper 背景 / grid 方眼 / ink 本文・枠線 / mute 補足 / card カード / accent・accent2 強調
+//   onFill は ink・accent で塗った部分（バッジ・番号の丸・ボタン）の上の文字色
 export const C = {
-  paper: '#F3F5F2', grid: '#DDE3DE', ink: '#16213A', mute: '#5E6A75',
-  accent: '#0E8C7A', accent2: '#E8A33D', card: '#FFFFFF', white: '#FFFFFF',
+  paper: '#0E1116', grid: '#1A2029', ink: '#F2F4F7', mute: '#9AA5B1',
+  accent: '#2CC4A9', accent2: '#F0B24A', card: '#171C24', onFill: '#0E1116',
 };
 export const SANS = '"Noto Sans CJK JP", "Noto Sans JP", sans-serif';
 export const FPS = 30;

@@ -66,7 +66,7 @@ const Steps: React.FC<{d: Feature; len: number}> = ({d, len}) => {
           const o = ease(f, 10 + i * gap);
           return (
             <div key={i} style={{opacity: o, transform: `translateX(${(1 - o) * 40}px)`, display: 'flex', alignItems: 'center', gap: 28, background: C.card, border: `4px solid ${C.ink}`, borderRadius: 26, padding: '28px 34px'}}>
-              <div style={{flex: 'none', width: 88, height: 88, borderRadius: 44, background: C.accent, color: C.white, fontSize: 52, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
+              <div style={{flex: 'none', width: 88, height: 88, borderRadius: 44, background: C.accent, color: C.onFill, fontSize: 52, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
               <div style={{fontSize: fit(s, 58, 760), fontWeight: 800, lineHeight: 1.3, whiteSpace: 'nowrap'}}>{s}</div>
             </div>
           );
@@ -114,7 +114,7 @@ const End: React.FC<{d: Feature; len: number}> = ({d}) => {
     <Body len={100000} center>
       <div style={{opacity: ease(f, 0), fontSize: 60, fontWeight: 800, color: C.mute}}>毎日1つ</div>
       <div style={{opacity: ease(f, 4), fontSize: 104, fontWeight: 900, lineHeight: 1.25}}>Claudeの新機能を<br />解説しています</div>
-      <div style={{opacity: ease(f, 12), marginTop: 50, display: 'inline-block', background: C.ink, color: C.white, fontSize: 56, fontWeight: 900, padding: '18px 44px', borderRadius: 999}}>フォローして見逃さない</div>
+      <div style={{opacity: ease(f, 12), marginTop: 50, display: 'inline-block', background: C.ink, color: C.onFill, fontSize: 56, fontWeight: 900, padding: '18px 44px', borderRadius: 999}}>フォローして見逃さない</div>
       {d.book && (
         <div style={{opacity: ease(f, 20), marginTop: 60, background: C.card, border: `4px solid ${C.ink}`, borderRadius: 24, padding: '24px 30px', textAlign: 'left'}}>
           <div style={{fontSize: 36, fontWeight: 800, color: C.accent}}>もっと学ぶなら（#PR）</div>
@@ -135,7 +135,7 @@ const Chapter: React.FC<{no: number; text: string}> = ({no, text}) => {
   const f = useCurrentFrame();
   return (
     <div style={{position: 'absolute', top: 290, left: 70, opacity: ease(f, 0, 8), display: 'flex', alignItems: 'center', gap: 16}}>
-      <div style={{background: C.accent, color: C.white, fontWeight: 900, fontSize: 46, padding: '8px 28px', borderRadius: 999}}>
+      <div style={{background: C.accent, color: C.onFill, fontWeight: 900, fontSize: 46, padding: '8px 28px', borderRadius: 999}}>
         {'①②③④⑤⑥'[no - 1]} {text}
       </div>
     </div>

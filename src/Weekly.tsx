@@ -45,7 +45,7 @@ const Page: React.FC<{children: React.ReactNode}> = ({children}) => (
 
 const Header: React.FC<{weekLabel: string}> = ({weekLabel}) => (
   <div style={{position: 'absolute', top: 50, right: 80, display: 'flex', alignItems: 'center', gap: 16}}>
-    <div style={{background: C.ink, color: C.white, fontWeight: 900, fontSize: 34, padding: '8px 22px', borderRadius: 12}}>Claude 新機能 週まとめ</div>
+    <div style={{background: C.ink, color: C.onFill, fontWeight: 900, fontSize: 34, padding: '8px 22px', borderRadius: 12}}>Claude 新機能 週まとめ</div>
     <div style={{fontWeight: 700, fontSize: 32, color: C.mute}}>{weekLabel}</div>
   </div>
 );
@@ -54,7 +54,7 @@ const ChapterTag: React.FC<{no: number; text: string}> = ({no, text}) => {
   const f = useCurrentFrame();
   return (
     <div style={{position: 'absolute', top: 46, left: 80, opacity: ease(f, 0, 8), display: 'flex', alignItems: 'center', gap: 18}}>
-      <div style={{background: C.accent, color: C.white, fontWeight: 900, fontSize: 38, padding: '8px 26px', borderRadius: 999}}>第{no}章</div>
+      <div style={{background: C.accent, color: C.onFill, fontWeight: 900, fontSize: 38, padding: '8px 26px', borderRadius: 999}}>第{no}章</div>
       <div style={{fontWeight: 900, fontSize: fit(text, 40, 900), whiteSpace: 'nowrap'}}>{text}</div>
     </div>
   );
@@ -89,7 +89,7 @@ const FeatureScene: React.FC<{s: WeeklyScene; len: number}> = ({s, len}) => {
               const o = ease(f, 12 + i * step);
               return (
                 <div key={i} style={{opacity: o, transform: `translateX(${(1 - o) * 30}px)`, display: 'flex', alignItems: 'center', gap: 22}}>
-                  <div style={{flex: 'none', width: 64, height: 64, borderRadius: 32, background: C.accent, color: C.white, fontSize: 38, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
+                  <div style={{flex: 'none', width: 64, height: 64, borderRadius: 32, background: C.accent, color: C.onFill, fontSize: 38, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
                   <div style={{fontSize: fit(p, 50, 1020), fontWeight: 800, whiteSpace: 'nowrap'}}>{p}</div>
                 </div>
               );
@@ -174,7 +174,7 @@ export const WeeklyThumb: React.FC<Weekly> = (w) => (
   <Page>
     <div style={{position: 'absolute', inset: 0, padding: '60px 80px', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-        <div style={{background: C.ink, color: C.white, fontWeight: 900, fontSize: 40, padding: '8px 24px', borderRadius: 12}}>Claude 新機能 週まとめ</div>
+        <div style={{background: C.ink, color: C.onFill, fontWeight: 900, fontSize: 40, padding: '8px 24px', borderRadius: 12}}>Claude 新機能 週まとめ</div>
         <div style={{fontWeight: 800, fontSize: 40, color: C.accent}}>{w.weekLabel}</div>
       </div>
       {w.title.slice(0, 2).map((l, i) => (

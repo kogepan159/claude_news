@@ -13,10 +13,10 @@ export const Paper: React.FC<{children: React.ReactNode}> = ({children}) => (
 
 export const Badge: React.FC<{dateLabel: string; showPR: boolean}> = ({dateLabel, showPR}) => (
   <div style={{position: 'absolute', top: 190, left: 70, right: 70, display: 'flex', alignItems: 'center', gap: 18}}>
-    <div style={{background: C.ink, color: C.white, fontWeight: 900, fontSize: 40, padding: '10px 26px', borderRadius: 14}}>Claude 新機能</div>
+    <div style={{background: C.ink, color: C.onFill, fontWeight: 900, fontSize: 40, padding: '10px 26px', borderRadius: 14}}>Claude 新機能</div>
     <div style={{fontWeight: 700, fontSize: 38, color: C.mute}}>{dateLabel}</div>
     <div style={{flex: 1}} />
-    {showPR && <div style={{border: `3px solid ${C.ink}`, fontWeight: 800, fontSize: 34, padding: '4px 16px', borderRadius: 12, background: C.white}}>#PR</div>}
+    {showPR && <div style={{border: `3px solid ${C.ink}`, fontWeight: 800, fontSize: 34, padding: '4px 16px', borderRadius: 12, background: C.onFill}}>#PR</div>}
   </div>
 );
 
@@ -27,7 +27,7 @@ export const Footer: React.FC<{source: string}> = ({source}) => (
 );
 
 export const Label: React.FC<{text: string; o: number}> = ({text, o}) => (
-  <div style={{opacity: o, display: 'inline-block', background: C.accent, color: C.white, fontWeight: 900, fontSize: 46, padding: '8px 28px', borderRadius: 999}}>{text}</div>
+  <div style={{opacity: o, display: 'inline-block', background: C.accent, color: C.onFill, fontWeight: 900, fontSize: 46, padding: '8px 28px', borderRadius: 999}}>{text}</div>
 );
 
 export const textWidth = (s: string) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) < 0x2000 ? 0.56 : 1), 0);

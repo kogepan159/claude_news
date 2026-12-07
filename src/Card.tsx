@@ -10,10 +10,10 @@ const Frame: React.FC<{d: Feature; children: React.ReactNode}> = ({d, children})
   <AbsoluteFill style={{background: C.paper, fontFamily: SANS, color: C.ink,
     backgroundImage: `linear-gradient(${C.grid} 2px, transparent 2px), linear-gradient(90deg, ${C.grid} 2px, transparent 2px)`, backgroundSize: '60px 60px'}}>
     <div style={{position: 'absolute', top: 60, left: 70, right: 70, display: 'flex', alignItems: 'center', gap: 18}}>
-      <div style={{background: C.ink, color: C.white, fontWeight: 900, fontSize: 40, padding: '10px 26px', borderRadius: 14}}>Claude 新機能</div>
+      <div style={{background: C.ink, color: C.onFill, fontWeight: 900, fontSize: 40, padding: '10px 26px', borderRadius: 14}}>Claude 新機能</div>
       <div style={{fontWeight: 700, fontSize: 38, color: C.mute}}>{d.dateLabel}</div>
       <div style={{flex: 1}} />
-      {d.book && <div style={{border: `3px solid ${C.ink}`, fontWeight: 800, fontSize: 34, padding: '4px 16px', borderRadius: 12, background: C.white}}>#PR</div>}
+      {d.book && <div style={{border: `3px solid ${C.ink}`, fontWeight: 800, fontSize: 34, padding: '4px 16px', borderRadius: 12, background: C.onFill}}>#PR</div>}
     </div>
     {children}
     <div style={{position: 'absolute', bottom: 50, left: 70, right: 70, fontSize: 30, color: C.mute, fontWeight: 600, display: 'flex', justifyContent: 'space-between'}}>
@@ -23,7 +23,7 @@ const Frame: React.FC<{d: Feature; children: React.ReactNode}> = ({d, children})
 );
 
 const Pill: React.FC<{t: string}> = ({t}) => (
-  <div style={{display: 'inline-block', background: C.accent, color: C.white, fontWeight: 900, fontSize: 44, padding: '8px 28px', borderRadius: 999}}>{t}</div>
+  <div style={{display: 'inline-block', background: C.accent, color: C.onFill, fontWeight: 900, fontSize: 44, padding: '8px 28px', borderRadius: 999}}>{t}</div>
 );
 
 export const Card: React.FC<P> = (p) => {
@@ -46,7 +46,7 @@ export const Card: React.FC<P> = (p) => {
         <div style={{marginTop: 40, display: 'flex', flexDirection: 'column', gap: 30}}>
           {p.steps.slice(0, 3).map((s, i) => (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 28, background: C.card, border: `4px solid ${C.ink}`, borderRadius: 26, padding: '28px 34px'}}>
-              <div style={{flex: 'none', width: 84, height: 84, borderRadius: 42, background: C.accent, color: C.white, fontSize: 50, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
+              <div style={{flex: 'none', width: 84, height: 84, borderRadius: 42, background: C.accent, color: C.onFill, fontSize: 50, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
               <div style={{fontSize: fit(s, 52, 760), fontWeight: 800, lineHeight: 1.3, whiteSpace: 'nowrap'}}>{s}</div>
             </div>
           ))}
