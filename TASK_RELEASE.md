@@ -1,15 +1,15 @@
-GitHub リポジトリ kogepan159/claude_news で、Anthropic 公式に Claude の新機能・新モデルの発表が出たのを1時間おきに確かめ、新しいものがあったときだけ、それを紹介する縦長動画（Remotion）と画像を作ってホームページ（GitHub Pages）に置き、Buffer で X（画像＋投稿文）・Instagram（リール）・TikTok（動画）、Metricool で YouTube ショートに予約するタスクです。新しいものがなければ何も作らずに終わります。動画はナレーション（この Mac の読み上げ音声）と字幕で進み、左上に章の名前を出します。日本語で行ってください。
+GitHub リポジトリ kogepan159/claude_news で、Anthropic 公式に Claude の新機能・新モデルの発表が出たのを1時間おきに確かめ、新しいものがあったときだけ、それを紹介する縦長動画（Remotion）と画像を作ってホームページ（GitHub Pages）に置き、Buffer で X（画像＋投稿文）・Instagram（リール）・TikTok（動画）、Metricool で YouTube ショートに予約するタスクです。新しいものがなければ何も作らずに終わります。動画は声なしで、字幕と小さめの BGM で進み、左上に章の名前を出します。日本語で行ってください。
 
 ## 期間
-- 2026-12-08 から 2026-12-30 まで。実行日（JST）が 2026-12-31 以降なら何も作らず、「試行期間が終わりました。アプリの『スケジュール済み』からこのタスクを止めてください」と報告と PushNotification で知らせて終わる（その日に一度だけ。`data/seen.json` の `"ended": true` で二度目以降は黙って終わる）。
+- 2026-12-08 から 2026-12-30 まで。実行日（JST）が 2026-12-31 以降なら何も作らず、「試行期間が終わりました。このスケジュールを止めてください」と報告で知らせて終わる（その日に一度だけ。`data/seen.json` の `"ended": true` で二度目以降は黙って終わる）。
 
 ## 用語
 - **ID**: 今回の実行で作る1本の名前。検知した時刻（JST）で `YYYYMMDD-HHMM`（例 `20261208-0900`）。台本は `data/{ID}.json`、作業フォルダは `out/{ID}`、公開フォルダは `docs/media/{ID}/`。
 - **既知の一覧** `data/seen.json`: `{"items": [{"url": 公式ページのURL, "title": 題名, "date": 公式の公開日 YYYY-MM-DD, "found": 見つけた日時, "action": "posted" | "skipped" | "queued", "id": 作ったときの ID}]}`。ないときは `{"items": []}` として作る。
 
 ## 準備
-1. この Mac の clone `/Users/junyakengo/Documents/GitHub/claude_news` で作業する。`git checkout main && git pull --ff-only origin main` で最新にする。できなければ何も作らず、報告と PushNotification で知らせて終わる。
-2. `npm ci` は、新着があって動画を作るときだけ実行する。ffmpeg・ffprobe（Homebrew）、Noto Sans CJK JP フォント、Python の numpy・scipy、読み上げの say（高音質版の Kyoko (Enhanced)）はこの Mac にある。
+1. このリポジトリの作業コピーで作業する（クラウドでは最初から clone されている作業ディレクトリ）。`git checkout main && git pull --ff-only origin main` で main の最新にする。できなければ何も作らず、報告して終わる。**変更は main に直接 commit・push する**（ホームページは main から公開される。別ブランチや PR は作らない）。
+2. `bash scripts/setup_cloud.sh`（Node の依存と Python の numpy・scipy を入れる）は、新着があって動画を作るときだけ実行する。日本語フォントは `public/fonts` に、ffmpeg は Remotion に同梱されている。
 
 ## 1. 新着を確かめる（毎回）
 1. WebFetch で次を読む。
@@ -19,9 +19,9 @@ GitHub リポジトリ kogepan159/claude_news で、Anthropic 公式に Claude �
    - 公式の公開日が 2026-12-08 以降、かつ実行日から 3 日以内
    - URL が `data/seen.json` にも `data/covered.json` の source にもない
    - 一般の人やエンジニアが使う機能・モデルの追加や変更（アプリ・Claude Code・API の新機能、新モデル、対応端末や対象プランの拡大など）。管理画面の細かい設定、不具合修正だけ、料金の請求方法だけの変更は対象外にして、seen.json に `"action": "skipped"` で記録する
-3. 新着がなければ、2 で skipped にしたものがあれば seen.json だけ commit・push して（例 `data: 対象外の公式更新を記録`）、「新着なし」と1行だけ報告して終わる。**PushNotification は送らない。** 7 の削除も、実行時刻が 9 時台のときだけ行う。
+3. 新着がなければ、2 で skipped にしたものがあれば seen.json だけ commit・push して（例 `data: 対象外の公式更新を記録`）、「新着なし」と1行だけ報告して終わる。8 の削除も、実行時刻が 9 時台のときだけ行う。
 4. 新着が2つ以上あれば、一般の人への影響が大きいもの（新モデル、全プランや Pro 向けの新機能）を1つだけ今回作る。残りは何も記録しない（次の回で新着として拾う）。
-5. 同じ日（JST）に作ったもの（seen.json の posted で found がその日）がすでに 3 つあれば、今回は作らず、新着をすべて `"action": "queued"` で記録して（週まとめで取り上げる）、報告と PushNotification で「本日の上限3本に達したので週まとめに回しました：{題名}」と知らせて終わる。
+5. 同じ日（JST）に作ったもの（seen.json の posted で found がその日）がすでに 3 つあれば、今回は作らず、新着をすべて `"action": "queued"` で記録して（週まとめで取り上げる）、報告で「本日の上限3本に達したので週まとめに回しました：{題名}」と知らせて終わる。
 
 ## 2. 公式ページを読む
 1. 選んだ新着の詳しい公式ページ（changelog の項目からリンクされた claude.com・support.claude.com・anthropic.com・docs の記事）を WebFetch で読む。**台本に書く事実（何ができるか、使い方、対象プラン、ベータかどうか、地域の制限、公開日、数字）はすべてこの公式ページに書いてあることだけにする。** 書いていない操作手順を想像で作らない。手順が書いていなければ、steps は「ポイント3つ」（公式に書いてある事実）にする。
@@ -41,7 +41,7 @@ GitHub リポジトリ kogepan159/claude_news で、Anthropic 公式に Claude �
 - `source`: 表示用の出典（例 `claude.com/changelog`）
 - `icon`: `watch`・`phone`・`chat`・`code`・`doc`・`globe`・`mail`・`desktop`・`spark`・`shield` から内容に近いものを1つ
 - `stat`（任意）: 公式ページに**書いてある数字**が1つあれば `{"value": 大きく見せる値（全角8文字程度まで）, "label": 何の数字か（全角14文字程度まで）, "source": 表示用の出典}`。数字を作ったり計算したりしない。なければ入れない
-- `narration`: 場面ごとの読み上げ文。字幕にもそのまま出る。話し言葉で、1場面1〜2文。事実は台本のほかの欄と同じ範囲だけ。
+- `narration`: 場面ごとの字幕の文（声は付けない。字幕の文字数から場面の長さが決まる）。話し言葉で、1場面1〜2文。事実は台本のほかの欄と同じ範囲だけ。
   - `hook`: 問いかけ1文（新着なので「〜が公開されました。」の速報らしさを出してよい）
   - `what`: いつから何ができるようになったか1〜2文
   - `stat`（stat があるときだけ）: その数字を1文で
@@ -49,18 +49,16 @@ GitHub リポジトリ kogepan159/claude_news で、Anthropic 公式に Claude �
   - `forWho`: 1文
   - `end`: 短い1文（例「新機能が出たらすぐ解説します。フォローしてください。」）
   - 1文は全角36文字程度まで。動画全体で30〜40秒に収まるようにする
-- `readings`（任意）: 読み上げで読み違えそうな語の読み。`{"Artifacts": "アーティファクツ"}` のように。Claude・Anthropic・Apple Watch・API・MCP・Opus・Sonnet などのよく出る語は置き換え済み
 - `book`（任意）: kogepan159/book_search の `[X投稿]` issue のうち、書名に Claude を含む本があれば `{"title": 短い書名, "note": 💡の一行を短く}`。なければ、またはアクセスできなければ入れない。
 
 ## 4. Remotion で書き出す
 ```bash
-npm ci
-node scripts/render.mjs data/{ID}.json out/{ID}
+bash scripts/setup_cloud.sh
+NO_VOICE=1 node scripts/render.mjs data/{ID}.json out/{ID}
 ```
-- `out/{ID}/short_bgm.mp4`（ナレーション＋小さめの BGM。SNS にはこちら）、`card_01.png`〜`card_03.png`（1080×1350）、`timing.json` ができる。
-- 全体が 45 秒を超えたら、narration を短くして書き出し直す。
+- `out/{ID}/short_bgm.mp4`（小さめの BGM 付き。SNS にはこちら）、`card_01.png`〜`card_03.png`（1080×1350）、`timing.json` ができる。
+- 全体が 50 秒を超えたら、narration を短くして書き出し直す（字幕は1秒あたり約7文字で読める長さが取られる）。
 - `timing.json` の sceneFrames から各場面のまんなかの時刻を出し、そのフレームと画像を書き出して横に並べ、Read で目視する。文字・字幕のはみ出し・欠け・重なりがあれば、台本の文言を短くして書き出し直す。
-- 音は聴いて確かめられないので、読み上げで読み違えそうな英語・略語があれば readings に足しておく。
 
 ## 5. 投稿文を作る
 - **caption.txt**（Instagram・TikTok・YouTube の説明欄）:
@@ -101,7 +99,7 @@ node scripts/render.mjs data/{ID}.json out/{ID}
 
 ## 6. ホームページに置く
 1. `out/{ID}/short_bgm.mp4` と `card_01.png`〜`card_03.png` を `docs/media/{ID}/` にコピーする。`data/{ID}.json`、`data/covered.json` に `{"date": 検知日 YYYY-MM-DD, "id": ID, "feature": 機能名, "source": 公式URL}` を追加したもの、`data/seen.json` に `"action": "posted"` で追加したもの（1-2 で skipped にしたものも）と一緒に main に commit して push する（例 `media: Claude新機能 {ID}`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。
-2. `gh api 'repos/kogepan159/claude_news/actions/runs?per_page=5'` で pages ワークフローがこのコミットで success になるのを待つ（最大5分）。公開URL: `https://kogepan159.github.io/claude_news/media/{ID}/short_bgm.mp4`、画像は `.../media/{ID}/card_01.png`。`curl -sI` で 200 を確かめる。だめなら SNS には送らず、報告と PushNotification で知らせる。
+2. 公開URL が `curl -sI` で 200 を返すまで、30 秒おきに確かめて待つ（GitHub Pages の公開に数分かかる。最大10分）。公開URL: `https://kogepan159.github.io/claude_news/media/{ID}/short_bgm.mp4`、画像は `.../media/{ID}/card_01.png`。だめなら SNS には送らず、報告で知らせる。
 
 ## 7. 予約（すべて自動で予約する）
 Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94b00d9631`、TikTok `6af618f962b70b94b00d9985`、X `6af618d962b70b94b00d9878`）と Metricool（blogId `8094465`、Asia/Tokyo）のツールは ToolSearch で読み込む。ID が違えば get_account / list_channels / getBrandSettings で確認し、推測で作らない。
@@ -114,13 +112,13 @@ Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94
 2. Instagram: create_post（同上の指定、text=caption.txt、assets=[{"video":{"url":short_bgm.mp4 の公開URL}}]、metadata={"instagram":{"type":"reel","shouldShareToFeed":true}}）
 3. TikTok: create_post（assets は動画、text=caption.txt、metadata={"tiktok":{"title":YouTube タイトルから「 #Shorts」を除いたもの}}）
 4. YouTube: Metricool の getScheduledPosts で同じタイトルの予約がないか確認してから createScheduledPost（blogId 8094465、date=`YYYY-MM-DDTHH:MM:00+09:00`、info は providers=[{"network":"youtube"}]、media=[short_bgm.mp4 の公開URL]、autoPublish=true、draft=false、publicationDate={"dateTime":"YYYY-MM-DDTHH:MM:00","timezone":"Asia/Tokyo"}、text=caption.txt、youtubeData={"title": YouTube タイトル, "type": "short", "privacy": "public", "tags": 「Claude, 生成AI, AI, 新機能」と機能名など4〜6個, "category": "SCIENCE_TECHNOLOGY", "madeForKids": false}）。
-5. エラーになったら、それ以上は試さず報告と PushNotification で知らせる。
+5. エラーになったら、それ以上は試さず報告で知らせる。
 
 ## 8. 投稿済みの動画・画像の削除（新着を作った回と、9 時台の回だけ）
 `docs/media/` の毎回の作成フォルダ（`YYYYMMDD` か `YYYYMMDD-HHMM` の形のもの。`weekly-` で始まる週まとめのフォルダは週まとめのタスクが消すので触らない）のうち、作成日が実行日より3日以上前で、その動画・画像を使った Buffer の投稿がすべて status "sent" になっているものを `git rm -r` して main に commit・push する（Metricool は予約時に動画をコピーするので判断に含めない）。
 
 ## 報告（新着を作ったときだけ。新着なしは「新着なし」の1行だけ）
 - 取り上げた新着（題名・公開日・対象・公式URL）、hook、動画の長さ。ほかに見つけて次回に回したもの・対象外にしたもの
-- 作ったファイル（short_bgm.mp4、card_01.png、caption.txt、x_post.txt）を SendUserFile で添える
+- 作ったファイルの公開URL（short_bgm.mp4、card_01.png）と、caption.txt・x_post.txt の本文
 - 各 SNS の予約結果（公開日時。ずらしたらそのこと）、または送らなかった理由
-PushNotification で「Claude新機能『{機能名}』を予約しました（X {時刻}・IG {時刻}・TikTok/YT {時刻}）」または失敗の内容を1〜2行で知らせる。
+報告の最後に「Claude新機能『{機能名}』を予約しました（X {時刻}・IG {時刻}・TikTok/YT {時刻}）」または失敗の内容を1〜2行でまとめる。

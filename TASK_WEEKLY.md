@@ -1,12 +1,12 @@
-GitHub リポジトリ kogepan159/claude_news で、その週（月〜日）に Claude に追加された新機能（新着ショートで取り上げたものと、上限で回したもの）と、その週の Claude のニュースを、ナレーション・字幕・章立て付きの横長の解説動画（3〜5分、Remotion）にまとめ、ホームページ（GitHub Pages）に置いて、Metricool で YouTube に実行日（日曜、JST）20:00 の公開で予約する週1回のタスクです。日本語で行ってください。
+GitHub リポジトリ kogepan159/claude_news で、その週（月〜日）に Claude に追加された新機能（新着ショートで取り上げたものと、上限で回したもの）と、その週の Claude のニュースを、字幕・章立て付き（声なし、小さめの BGM）の横長の解説動画（3〜5分、Remotion）にまとめ、ホームページ（GitHub Pages）に置いて、Metricool で YouTube に実行日（日曜、JST）20:00 の公開で予約する週1回のタスクです。日本語で行ってください。
 
 ## 期間
-- 2026-12-13（日）・2026-12-20（日）・2026-12-27（日）の3回。実行日がそれ以外の日なら何もせず「今日は週まとめの日ではありません」と報告して終わる。2026-12-28 以降なら「週まとめの試行が終わりました。アプリの『スケジュール済み』からこのタスクを止めてください」と報告と PushNotification で知らせて終わる。
+- 2026-12-13（日）・2026-12-20（日）・2026-12-27（日）の3回。実行日がそれ以外の日なら何もせず「今日は週まとめの日ではありません」と報告して終わる。2026-12-28 以降なら「週まとめの試行が終わりました。このスケジュールを止めてください」と報告で知らせて終わる。
 - `data/weekly-YYYYMMDD.json`（YYYYMMDD は実行日）がすでにあれば作成済み。1〜4 は飛ばし、5 の予約があるかだけ確かめて（なければ予約する）終わる。
 
 ## 準備
-1. この Mac の clone `/Users/junyakengo/Documents/GitHub/claude_news` で作業する。`git checkout main && git pull --ff-only origin main` で最新にする。できなければ何も作らず、報告と PushNotification で知らせて終わる。
-2. `npm ci` を実行する。ffmpeg・ffprobe（Homebrew）、Noto Sans CJK JP フォント、Python の numpy・scipy、読み上げの say（高音質版の Kyoko (Enhanced)）はこの Mac にある。
+1. このリポジトリの作業コピーで作業する（クラウドでは最初から clone されている作業ディレクトリ）。`git checkout main && git pull --ff-only origin main` で main の最新にする。できなければ何も作らず、報告して終わる。**変更は main に直接 commit・push する**（ホームページは main から公開される。別ブランチや PR は作らない）。
+2. `bash scripts/setup_cloud.sh` を実行する（Node の依存と Python の numpy・scipy）。日本語フォントは `public/fonts` に、ffmpeg は Remotion に同梱されている。
 3. 新着ショートのタスク（Claude新機能 速報）が動いている途中でも待たない。その時点でできている台本だけを使う。
 
 ## 1. 素材を集める
@@ -34,20 +34,19 @@ GitHub リポジトリ kogepan159/claude_news で、その週（月〜日）に 
   2. 機能ごとに1つ（日付の古い順）: `{"id": "f1", "kind": "feature", "chapter": 機能名（全角18文字程度まで）, "title": 見出し（全角22文字程度まで）, "date": "M/D 公開・{status}", "plans": 対象, "points": 使い方かポイント2〜3つ（各全角24文字程度まで）, "icon": 台本の icon, "stat": 台本の stat（あれば）, "source": 出典, "narration": 3〜5文}`
   3. ニュース: その週の news から、話題が重ならない3〜4本を選んで1つの場面に。`{"id": "news", "kind": "news", "chapter": "今週のClaudeニュース", "news": [...], "narration": 「最後に今週のニュースです。」に続けて各ニュースを1文ずつ（出どころが分かる形）}`。ニュースが5本以上あるときは2つの場面（"news1"・"news2"）に分けてよい
   4. `{"id": "outro", "kind": "outro", "narration": 新機能が出たらショートですぐ解説していることと、チャンネル登録の案内を1〜2文}`
-- narration は話し言葉で、1文は全角40文字程度まで。字幕にそのまま出る。機能の narration は「何ができるようになったか → 使い方 → 対象・注意」の順に。全体で3〜5分に収まるようにする（機能1つ25〜40秒が目安）。
-- `readings`（任意）: 読み上げで読み違えそうな語。新着ショートの台本の readings も引き継ぐ。
+- narration は字幕の文（声は付けない。1秒あたり約7文字で読める長さが場面に取られる）。話し言葉で、1文は全角40文字程度まで。機能の narration は「何ができるようになったか → 使い方 → 対象・注意」の順に。全体で3〜5分に収まるようにする（機能1つ25〜40秒が目安）。
 
 ## 3. Remotion で書き出す
 ```bash
-node scripts/render_weekly.mjs data/weekly-YYYYMMDD.json out/weekly-YYYYMMDD
+NO_VOICE=1 node scripts/render_weekly.mjs data/weekly-YYYYMMDD.json out/weekly-YYYYMMDD
 ```
-- `weekly.mp4`（映像だけ）、`weekly_bgm.mp4`（ナレーション＋小さめの BGM。YouTube にはこちら）、`thumb.png`（1280×720）、`chapters.txt`（概要欄用のチャプター）、`timing.json` ができる。10分ほどかかることがある。
+- `weekly.mp4`（映像だけ）、`weekly_bgm.mp4`（小さめの BGM 付き。YouTube にはこちら）、`thumb.png`（1280×720）、`chapters.txt`（概要欄用のチャプター）、`timing.json` ができる。10分ほどかかることがある。
 - 全体が 6 分を超えたら narration を短くして書き出し直す。2 分未満なら、機能の narration を公式に書いてある範囲で少し足す。
 - `timing.json` の sceneFrames から各場面のまんなかの時刻を出し、そのフレームと thumb.png を書き出して並べ、Read で目視する。はみ出し・欠け・重なりがあれば文言を短くして書き出し直す。
 
 ## 4. ホームページに置く
 1. `docs/media/weekly-YYYYMMDD/` に `weekly_bgm.mp4` と `thumb.png` をコピーし、`data/weekly-YYYYMMDD.json`・`data/news_covered.json` と一緒に main に commit して push する（例 `media: 週まとめ YYYY-MM-DD`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。
-2. `gh api 'repos/kogepan159/claude_news/actions/runs?per_page=5'` で pages ワークフローがこのコミットで success になるのを待つ（最大10分）。公開URL: `https://kogepan159.github.io/claude_news/media/weekly-YYYYMMDD/weekly_bgm.mp4`。`curl -sI` で 200 になるのを確かめる。だめなら予約せず、報告と PushNotification で知らせる。
+2. 公開URL が `curl -sI` で 200 を返すまで、30 秒おきに確かめて待つ（最大10分）。公開URL: `https://kogepan159.github.io/claude_news/media/weekly-YYYYMMDD/weekly_bgm.mp4`。だめなら予約せず、報告で知らせる。
 3. 前の週の `docs/media/weekly-*/` が残っていれば `git rm -r` して commit・push する（Metricool は予約時に動画をコピーするので、予約が済んだ週の動画は消してよい）。
 
 ## 5. YouTube に予約する（Metricool）
@@ -78,10 +77,10 @@ node scripts/render_weekly.mjs data/weekly-YYYYMMDD.json out/weekly-YYYYMMDD
   Claude の新機能が出たら、ショートでもすぐ紹介しています。
   #Claude #生成AI #AI
   ```
-- エラーになったら、それ以上は試さず報告と PushNotification で知らせる。
+- エラーになったら、それ以上は試さず報告で知らせる。
 
 ## 報告
 - 取り上げた機能とニュースの一覧、動画の長さ、タイトル
-- 作ったファイル（weekly_bgm.mp4、thumb.png、chapters.txt）を SendUserFile で添える
+- 作ったファイルの公開URL（weekly_bgm.mp4、thumb.png）と chapters.txt の中身
 - 予約の結果（公開日時）、または送らなかった理由
-PushNotification で「Claude 週まとめ（{weekLabel}）を YouTube に予約しました（日曜20時）」または失敗の内容を1〜2行で知らせる。
+報告の最後に「Claude 週まとめ（{weekLabel}）を YouTube に予約しました（日曜20時）」または失敗の内容を1〜2行でまとめる。

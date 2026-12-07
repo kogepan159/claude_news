@@ -7,7 +7,7 @@ export const C = {
   paper: '#0E1116', grid: '#1A2029', ink: '#F2F4F7', mute: '#9AA5B1',
   accent: '#2CC4A9', accent2: '#F0B24A', card: '#171C24', onFill: '#0E1116',
 };
-export const SANS = '"Noto Sans CJK JP", "Noto Sans JP", sans-serif';
+export const SANS = '"Noto Sans JP App", "Noto Sans CJK JP", "Noto Sans JP", sans-serif';
 export const FPS = 30;
 
 // 読み上げがないときの場面の長さ（フレーム）
