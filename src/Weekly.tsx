@@ -138,7 +138,7 @@ const Outro: React.FC<{len: number}> = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingBottom: 140}}>
-      <div style={{opacity: ease(f, 0), fontSize: 52, fontWeight: 800, color: C.mute}}>毎日1つ、ショートでも配信中</div>
+      <div style={{opacity: ease(f, 0), fontSize: 52, fontWeight: 800, color: C.mute}}>新機能が出たら、ショートでも配信中</div>
       <div style={{opacity: ease(f, 4), fontSize: 110, fontWeight: 900, lineHeight: 1.25}}>チャンネル登録で<br />来週も見逃さない</div>
     </AbsoluteFill>
   );

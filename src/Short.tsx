@@ -112,7 +112,7 @@ const End: React.FC<{d: Feature; len: number}> = ({d}) => {
   const f = useCurrentFrame();
   return (
     <Body len={100000} center>
-      <div style={{opacity: ease(f, 0), fontSize: 60, fontWeight: 800, color: C.mute}}>毎日1つ</div>
+      <div style={{opacity: ease(f, 0), fontSize: 60, fontWeight: 800, color: C.mute}}>新機能が出たら、すぐ解説</div>
       <div style={{opacity: ease(f, 4), fontSize: 104, fontWeight: 900, lineHeight: 1.25}}>Claudeの新機能を<br />解説しています</div>
       <div style={{opacity: ease(f, 12), marginTop: 50, display: 'inline-block', background: C.ink, color: C.onFill, fontSize: 56, fontWeight: 900, padding: '18px 44px', borderRadius: 999}}>フォローして見逃さない</div>
       {d.book && (

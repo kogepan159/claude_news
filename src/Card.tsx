@@ -76,7 +76,7 @@ export const Card: React.FC<P> = (p) => {
       <div style={{position: 'absolute', top: 220, left: 70, right: 70}}>
         <Pill t="こんな人に" />
         <div style={{marginTop: 30}}>{p.forWho.map((l, i) => <div key={i} style={{fontSize: fit(l, 84, 940), fontWeight: 900, lineHeight: 1.3, whiteSpace: 'nowrap'}}>{l}</div>)}</div>
-        <div style={{marginTop: 60, fontSize: 56, fontWeight: 900}}>毎日1つ、Claudeの新機能を解説</div>
+        <div style={{marginTop: 60, fontSize: 56, fontWeight: 900}}>Claudeの新機能を、いち早く解説</div>
         <div style={{marginTop: 20, fontSize: 44, fontWeight: 800, color: C.accent}}>フォローして見逃さない</div>
         {p.book && (
           <div style={{marginTop: 50, background: C.card, border: `4px solid ${C.ink}`, borderRadius: 24, padding: '24px 30px'}}>
