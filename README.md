@@ -31,5 +31,5 @@ node scripts/render.mjs data/sample.json out/sample
 | `data/news_covered.json` | 取り上げ済みのニュース |
 | `data/backlog.json` | 題材の候補（2026-12-06 時点） |
 | `docs/` | GitHub Pages（SNS 予約用の動画・画像の公開場所） |
-| `TASK_RELEASE.md` | 毎朝のスケジュール済みタスクの指示文 |
+| `TASK_RELEASE.md` | 新着を1時間おきに確かめるタスクの指示文 |
 | `TASK_WEEKLY.md` | 週1回（日曜）の週まとめタスクの指示文 |
