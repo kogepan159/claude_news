@@ -30,8 +30,16 @@ export const toReading = (t, extra = {}) => {
 export const probe = (f) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
 
 // scenes: [{id, text?, minFrames}] を順に読み上げ、各場面の長さを決める
+// 声：高音質版の Kyoko (Enhanced) があればそれを、なければ Kyoko を使う。環境変数 VOICE で変えられる
+const pickVoice = () => {
+  if (process.env.VOICE) return process.env.VOICE;
+  const list = execFileSync('say', ['-v', '?']).toString();
+  return list.includes('Kyoko (Enhanced)') ? 'Kyoko (Enhanced)' : 'Kyoko';
+};
+
 export function narrate(scenes, outDir, readings = {}) {
-  const voice = process.env.VOICE || 'Kyoko';
+  const voice = pickVoice();
+  console.log('voice:', voice);
   const rate = process.env.RATE || '200';
   const sceneFrames = {}, narrFrames = {}, clips = [];
   let start = 0;

@@ -4,7 +4,7 @@
 //   short_bgm.mp4  ナレーション＋小さめの BGM 付き（SNS にはこちら。narration がなければ BGM だけ）
 //   card_01.png〜card_03.png（ニュースがあれば card_04.png も）
 //   timing.json    全体の秒数と場面ごとの長さ
-// narration の読み上げには macOS の say（既定 Kyoko）を使う。環境変数 VOICE / RATE で変えられる。
+// narration の読み上げには macOS の say（既定は Kyoko (Enhanced)、なければ Kyoko）を使う。環境変数 VOICE / RATE で変えられる。
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';

@@ -6,7 +6,7 @@ GitHub リポジトリ kogepan159/claude_news で、その週（月〜日）に�
 
 ## 準備
 1. この Mac の clone `/Users/junyakengo/Documents/GitHub/claude_news` で作業する。`git checkout main && git pull --ff-only origin main` で最新にする。できなければ何も作らず、報告と PushNotification で知らせて終わる。
-2. `npm ci` を実行する。ffmpeg・ffprobe（Homebrew）、Noto Sans CJK JP フォント、Python の numpy・scipy、読み上げの say（Kyoko）はこの Mac にある。
+2. `npm ci` を実行する。ffmpeg・ffprobe（Homebrew）、Noto Sans CJK JP フォント、Python の numpy・scipy、読み上げの say（高音質版の Kyoko (Enhanced)）はこの Mac にある。
 3. 毎日のショートのタスク（Claude新機能ショート（毎日））が今日の分をまだ作っていなければ（`data/<実行日>.json` がなければ）、その分は含めずに進める。待たない。
 
 ## 1. 素材を集める

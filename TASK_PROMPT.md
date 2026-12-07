@@ -56,7 +56,7 @@ GitHub リポジトリ kogepan159/claude_news で、Claude の最新機能を1�
 ```bash
 node scripts/render.mjs data/YYYYMMDD.json out/YYYYMMDD
 ```
-- 場面ごとに narration を読み上げ（macOS の say、声は Kyoko）、その長さに合わせて場面の長さを決めてから書き出す。BGM の合成とナレーションとの重ね合わせもこのスクリプトが行う。
+- 場面ごとに narration を読み上げ（macOS の say、声は高音質版の Kyoko (Enhanced)。なければ Kyoko）、その長さに合わせて場面の長さを決めてから書き出す。BGM の合成とナレーションとの重ね合わせもこのスクリプトが行う。
 - `out/YYYYMMDD/short.mp4`（映像だけ）、`short_bgm.mp4`（ナレーション＋小さめの BGM。SNS にはこちら）、`card_01.png`〜`card_03.png`（1080×1350）、news があれば `card_04.png` ができる。`timing.json` に全体の秒数と場面ごとの長さが出る。
 - 全体が 45 秒を超えたら、narration を短くして書き出し直す。
 - `timing.json` の sceneFrames から各場面のまんなかの時刻を出し、そのフレームと画像を書き出して横に並べ、Read で目視する。文字・字幕のはみ出し・欠け・重なりがあれば、台本の文言を短くして書き出し直す。
