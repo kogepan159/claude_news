@@ -1,4 +1,4 @@
-GitHub リポジトリ kogepan159/claude_news で、Claude の最新機能を1つ選んで紹介する縦長動画（Remotion）と画像を作り、ホームページ（GitHub Pages）に置いて、Buffer で Instagram（リール 12:00）・TikTok（動画 14:00）・X（画像＋投稿文 14:00）、Metricool で YouTube ショート（18:00）に、実行日（JST）の公開で予約する毎朝のタスクです。動画・画像・説明欄には「今日のClaudeニュース」を2本入れ、X だけはニュースを別の投稿（20:00）にします。日本語で行ってください。
+GitHub リポジトリ kogepan159/claude_news で、Claude の最新機能を1つ選んで紹介する縦長動画（Remotion）と画像を作り、ホームページ（GitHub Pages）に置いて、Buffer で Instagram（リール 12:00）・TikTok（動画 14:00）・X（画像＋投稿文 14:00）、Metricool で YouTube ショート（18:00）に、実行日（JST）の公開で予約する毎朝のタスクです。動画・画像・説明欄には「今日のClaudeニュース」を2本入れ、X だけはニュースを別の投稿（20:00）にします。動画はナレーション（この Mac の読み上げ音声）と字幕で進み、左上に章の名前を出します。日本語で行ってください。
 
 ## 期間
 - 2026-12-07 から 2026-12-20 まで毎日1本（14本）。実行日が 2026-12-21 以降なら何も作らず、「2週間の試行が終わりました。アプリの『スケジュール済み』からこのタスクを止めてください」と報告と PushNotification で知らせて終わる。
@@ -31,25 +31,36 @@ GitHub リポジトリ kogepan159/claude_news で、Claude の最新機能を1�
 - `released`: 公式の公開日 `YYYY/M/D`
 - `status`: 「提供中」「ベータ」など公式の表記に合わせる
 - `plans`: 対象（「全プラン」「Pro以上」「Team・Enterprise」など）。分からなければ「公式で確認」
-- `hook`: 冒頭の大きな2行（1行は全角11文字程度まで）。機能の名前と「何が変わるか」を具体的に（例：「Apple Watchで」「Claudeが使える」）。誇大表現（最強・神機能など）は使わない
+- `hook`: 冒頭の大きな2行（1行は全角11文字程度まで）。機能の名前と「何が変わるか」を、**問いかけの形**で具体的に（例：「Apple Watchで」「Claude、使える？」）。誇大表現（最強・神機能など）は使わない
 - `what`: 何ができるか 2行（1行は全角12文字程度まで）
 - `steps`: 使い方またはポイント 3つ（1つは全角16文字程度まで）
 - `forWho`: こんな人に 2行
 - `caution`: ベータ・地域・プランの制限など、誤解を防ぐ一言（なければ「詳しくは公式の案内で確認してください」）
 - `source`: 表示用の出典（例 `claude.com/changelog`）
+- `icon`: 冒頭に出すアイコン。`watch`・`phone`・`chat`・`code`・`doc`・`globe`・`mail`・`desktop`・`spark`・`shield` から内容に近いものを1つ
+- `stat`（任意）: 公式ページや記事に**書いてある数字**が1つあれば `{"value": 大きく見せる値（全角8文字程度まで、例「約20点」「全プラン」「3倍」）, "label": 何の数字か（全角14文字程度まで）, "source": 表示用の出典}`。数字を作ったり計算したりしない。なければ入れない（場面ごと出ない）
+- `narration`: 場面ごとの読み上げ文。字幕にもそのまま出る。話し言葉で、1場面1〜2文。事実は台本のほかの欄と同じ範囲だけ。
+  - `hook`: 問いかけ1文（例「Apple WatchでClaudeが使えるって、本当？」）
+  - `what`: いつから何ができるようになったか1〜2文
+  - `stat`（stat があるときだけ）: その数字を1文で
+  - `steps`: 「使い方は3つ。」に続けて steps を1〜2文で
+  - `forWho`: 1文
+  - `news`（news があるときだけ）: 「今日のClaudeニュース。」に続けて、各ニュースを1文ずつ（「〜と、◯◯が報じています。」など出どころが分かる形）
+  - `end`: 短い1文（例「フォローして、明日もチェックしてください。」）
+  - 1文は全角36文字程度まで。動画全体で30〜40秒に収まるようにする（長いと読み上げに合わせて場面が伸びる）
+- `readings`（任意）: 読み上げで読み違えそうな語の読み。`{"Artifacts": "アーティファクツ"}` のように。Claude・Anthropic・Apple Watch・API・MCP・Opus・Sonnet などのよく出る語は `scripts/render.mjs` で置き換え済み
 - `news`（任意、0〜2本）: `[{"title": 見出し（全角16文字程度まで）, "note": 一言（全角20文字程度まで）, "source": 出どころの表示名（例「Anthropic」「ITmedia」）, "url": 記事の URL}]`
 - `book`（任意）: kogepan159/book_search の `[X投稿]` issue のうち、書名に Claude を含む本があれば `{"title": 短い書名, "note": 💡の一行を短く}`。なければ入れない。book_search にアクセスできなければ入れない。
 
 ## 3. Remotion で書き出す
 ```bash
 node scripts/render.mjs data/YYYYMMDD.json out/YYYYMMDD
-D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/YYYYMMDD/short.mp4)
-python3 scripts/make_bgm.py out/YYYYMMDD/bgm.wav $D
-ffmpeg -loglevel error -y -i out/YYYYMMDD/short.mp4 -i out/YYYYMMDD/bgm.wav -map 0:v -map 1:a -c:v copy \
-  -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 44100 -shortest out/YYYYMMDD/short_bgm.mp4
 ```
-- `out/YYYYMMDD/short.mp4`（無音）、`short_bgm.mp4`（BGM付き）、`card_01.png`〜`card_03.png`（1080×1350）ができる。news があれば `card_04.png`（ニュース）もでき、動画は 19 秒から 24 秒になる（「こんな人に」のあと 16〜21 秒がニュース）。
-- 0・4.5・10.5・14.5 秒と、news があれば 18・22.5 秒、なければ 18 秒のフレーム、それと画像を書き出して横に並べ、Read で目視する。文字のはみ出し・欠け・重なりがあれば、台本の文言を短くして書き出し直す。
+- 場面ごとに narration を読み上げ（macOS の say、声は Kyoko）、その長さに合わせて場面の長さを決めてから書き出す。BGM の合成とナレーションとの重ね合わせもこのスクリプトが行う。
+- `out/YYYYMMDD/short.mp4`（映像だけ）、`short_bgm.mp4`（ナレーション＋小さめの BGM。SNS にはこちら）、`card_01.png`〜`card_03.png`（1080×1350）、news があれば `card_04.png` ができる。`timing.json` に全体の秒数と場面ごとの長さが出る。
+- 全体が 45 秒を超えたら、narration を短くして書き出し直す。
+- `timing.json` の sceneFrames から各場面のまんなかの時刻を出し、そのフレームと画像を書き出して横に並べ、Read で目視する。文字・字幕のはみ出し・欠け・重なりがあれば、台本の文言を短くして書き出し直す。
+- 音は聴いて確かめられないので、読み上げで読み違えそうな英語・略語があれば readings に足しておく。文字のはみ出し・欠け・重なりがあれば、台本の文言を短くして書き出し直す。
 - ブラウザは Remotion が自動で用意する Chrome Headless Shell を使う（初回はダウンロードが入る）。
 
 ## 4. 投稿文を作る
@@ -106,7 +117,7 @@ ffmpeg -loglevel error -y -i out/YYYYMMDD/short.mp4 -i out/YYYYMMDD/bgm.wav -map
   #Claude #生成AI
   ```
   - 数え方は x_post.txt と同じ。280 を超えたら note を短くし、それでも超えるなら note を消す。
-- **YouTube タイトル**: `【Claude新機能】{hook を1行に} #Shorts`（全体50文字程度まで。誇大表現なし）
+- **YouTube タイトル**: `【Claude新機能】{hook を1行の問いかけに} #Shorts`（例「【Claude新機能】Apple WatchでClaude、使える？ #Shorts」。全体50文字程度まで。誇大表現なし）
 
 ## 5. ホームページに置く
 1. `out/YYYYMMDD/short_bgm.mp4` と `card_01.png`〜`card_03.png`（あれば `card_04.png`）を `docs/media/YYYYMMDD/` にコピーし、`data/YYYYMMDD.json` と、`data/covered.json` に `{"date": 実行日, "feature": 機能名, "source": 公式URL}` を、`data/news_covered.json` に各ニュースの `{"date": 実行日, "title": 見出し, "source": 出どころ, "url": 記事URL}` を追加したものと一緒に main に commit して push する（例 `media: Claude新機能 YYYY-MM-DD`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。

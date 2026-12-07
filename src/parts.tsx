@@ -21,7 +21,7 @@ export const Badge: React.FC<{dateLabel: string; showPR: boolean}> = ({dateLabel
 );
 
 export const Footer: React.FC<{source: string}> = ({source}) => (
-  <div style={{position: 'absolute', bottom: 250, left: 70, right: 70, fontSize: 32, color: C.mute, fontWeight: 600, display: 'flex', justifyContent: 'space-between'}}>
+  <div style={{position: 'absolute', bottom: 220, left: 70, right: 70, fontSize: 30, color: C.mute, fontWeight: 600, display: 'flex', justifyContent: 'space-between'}}>
     <span>出典：{source}</span><span>2026年12月時点</span>
   </div>
 );

@@ -9,8 +9,8 @@ npm ci
 node scripts/render.mjs data/sample.json out/sample
 ```
 
-- `out/sample/short.mp4`（1080×1920・19秒・無音）と `card_01.png`〜`card_03.png`（1080×1350）ができます。
-- BGM 付きにするときは `TASK_PROMPT.md` の「3. Remotion で書き出す」を参照してください。
+- `out/sample/short_bgm.mp4`（1080×1920。台本に narration があればナレーションと字幕付き、BGM は小さめ）、映像だけの `short.mp4`、`card_01.png`〜`card_03.png`（1080×1350）ができます。
+- ナレーションは macOS の `say`（Kyoko）で作ります。ffmpeg と Python の numpy・scipy が必要です。
 - 見た目の調整は `npm run studio` で Remotion Studio を開きます。
 
 ## ファイル
@@ -20,6 +20,7 @@ node scripts/render.mjs data/sample.json out/sample
 | `src/Short.tsx` | 縦長動画（冒頭→何ができる→使い方→こんな人に→今日のニュース→締め） |
 | `src/Card.tsx` | X・Instagram 用の静止画（表紙・使い方・こんな人に・ニュース） |
 | `src/types.ts` | 台本（feature.json）の型 |
+| `src/icons.tsx` | 冒頭に出す線画のアイコン |
 | `scripts/render.mjs` | 動画と画像の書き出し |
 | `scripts/make_bgm.py` | オリジナル BGM の合成 |
 | `data/covered.json` | 取り上げ済みの機能 |
