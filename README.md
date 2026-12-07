@@ -21,10 +21,15 @@ node scripts/render.mjs data/sample.json out/sample
 | `src/Card.tsx` | X・Instagram 用の静止画（表紙・使い方・こんな人に・ニュース） |
 | `src/types.ts` | 台本（feature.json）の型 |
 | `src/icons.tsx` | 冒頭に出す線画のアイコン |
-| `scripts/render.mjs` | 動画と画像の書き出し |
+| `src/subtitle.tsx` | ナレーションに合わせて出す字幕 |
+| `src/Weekly.tsx` | 週まとめの横長動画（1920×1080）とサムネイル |
+| `scripts/render.mjs` | 毎日のショート（動画と画像）の書き出し |
+| `scripts/render_weekly.mjs` | 週まとめ（横長動画・サムネイル・チャプター）の書き出し |
+| `scripts/narrate.mjs` | 読み上げ（say）と、ナレーション・BGM の合成 |
 | `scripts/make_bgm.py` | オリジナル BGM の合成 |
 | `data/covered.json` | 取り上げ済みの機能 |
 | `data/news_covered.json` | 取り上げ済みのニュース |
 | `data/backlog.json` | 題材の候補（2026-12-06 時点） |
 | `docs/` | GitHub Pages（SNS 予約用の動画・画像の公開場所） |
 | `TASK_PROMPT.md` | 毎朝のスケジュール済みタスクの指示文 |
+| `TASK_WEEKLY.md` | 週1回（日曜）の週まとめタスクの指示文 |

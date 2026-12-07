@@ -4,6 +4,7 @@ import {Feature, SceneKey} from './types';
 import {C, CHAPTER, NARR_DELAY, scenesOf, framesOf} from './theme';
 import {Paper, Badge, Footer, Lines, Chip, ease, fit} from './parts';
 import {Icon} from './icons';
+import {Subtitle} from './subtitle';
 
 const fadeOut = (f: number, end: number) => interpolate(f, [end - 8, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
@@ -141,55 +142,6 @@ const Chapter: React.FC<{no: number; text: string}> = ({no, text}) => {
   );
 };
 
-// 読み上げ文を句点で区切り、文字数に比例した時間で順に字幕に出す
-const splitCaption = (t: string): string[] => {
-  const parts = t.split(/(?<=[。！？!?])/).map((s) => s.trim()).filter(Boolean);
-  const out: string[] = [];
-  for (const p of parts) {
-    if ([...p].length <= 36) { out.push(p); continue; }
-    let cur = '';
-    for (const seg of p.split(/(?<=、)/)) {
-      if (cur && [...(cur + seg)].length > 36) { out.push(cur); cur = seg; } else cur += seg;
-    }
-    if (cur) out.push(cur);
-  }
-  return out;
-};
-
-// 18文字を超える字幕は、真ん中に近い区切り（、や助詞のあと）で2行に分ける
-const BREAK_AFTER = '、。！？はがをにでともへや';
-const twoLines = (t: string): string[] => {
-  const ch = [...t];
-  if (ch.length <= 18) return [t];
-  const mid = ch.length / 2;
-  let best = -1, bestScore = Infinity;
-  for (let i = 4; i < ch.length - 3; i++) {
-    const score = Math.abs(i - mid) + (BREAK_AFTER.includes(ch[i - 1]) ? 0 : 6) + (/[A-Za-z0-9]/.test(ch[i - 1] + ch[i]) && /[A-Za-z0-9]/.test(ch[i - 1]) && /[A-Za-z0-9]/.test(ch[i]) ? 50 : 0);
-    if (score < bestScore) { bestScore = score; best = i; }
-  }
-  return [ch.slice(0, best).join(''), ch.slice(best).join('')];
-};
-
-const Subtitle: React.FC<{text: string; speech: number}> = ({text, speech}) => {
-  const f = useCurrentFrame() - NARR_DELAY;
-  const chunks = splitCaption(text);
-  const total = chunks.reduce((s, c) => s + [...c].length, 0) || 1;
-  let acc = 0, cur = chunks[chunks.length - 1] ?? '';
-  for (const c of chunks) {
-    acc += [...c].length;
-    if (f < (speech * acc) / total) { cur = c; break; }
-  }
-  if (f < 0 || !cur) return null;
-  return (
-    <div style={{position: 'absolute', left: 60, right: 60, bottom: 300, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: 'rgba(22,33,58,0.88)', color: C.white, fontSize: 46, fontWeight: 800, lineHeight: 1.45,
-        padding: '16px 30px', borderRadius: 18, textAlign: 'center'}}>
-        {twoLines(cur).map((l, i) => <div key={i} style={{whiteSpace: 'nowrap', fontSize: fit(l, 46, 900)}}>{l}</div>)}
-      </div>
-    </div>
-  );
-};
-
 export const Short: React.FC<Feature> = (d) => {
   const keys = scenesOf(d);
   let from = 0, ch = 0;
@@ -203,7 +155,7 @@ export const Short: React.FC<Feature> = (d) => {
       <Sequence key={k} from={from} durationInFrames={len}>
         <S d={d} len={len} />
         {title && <Chapter no={no} text={title} />}
-        {text && <Subtitle text={text} speech={d.narrFrames?.[k] ?? len - NARR_DELAY} />}
+        {text && <Subtitle text={text} speech={d.narrFrames?.[k] ?? len - NARR_DELAY} bottom={300} size={46} maxw={900} lineChars={18} />}
       </Sequence>
     );
     from += len;

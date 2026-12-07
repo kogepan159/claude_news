@@ -136,7 +136,7 @@ Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94
 5. エラーになったら、それ以上は試さず報告と PushNotification で知らせる。
 
 ## 7. 投稿済みの動画・画像の削除（毎回、最後に）
-`docs/media/` の日付フォルダのうち、実行日より3日以上前のもので、その動画・画像を使った Buffer の投稿がすべて status "sent" になっているものを `git rm -r` して main に commit・push する（Metricool は予約時に動画をコピーするので判断に含めない）。
+`docs/media/` の日付フォルダ（`YYYYMMDD` の形のもの。`weekly-` で始まる週まとめのフォルダは週まとめのタスクが消すので触らない）のうち、実行日より3日以上前のもので、その動画・画像を使った Buffer の投稿がすべて status "sent" になっているものを `git rm -r` して main に commit・push する（Metricool は予約時に動画をコピーするので判断に含めない）。
 
 ## 報告
 - 選んだ機能（公開日・対象・公式URL）、hook、動画の長さ
