@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/9（水）",
+  "released": "2026/12/8",
+  "status": "提供中",
+  "plans": "全プラン（米国のみ）",
+  "hook": ["QuickBooksを", "Claudeから操作？"],
+  "what": ["QuickBooksのデータを", "Claudeが扱えるように"],
+  "steps": ["取引の分類と請求書の照合", "銀行明細との口座照合", "損益・キャッシュフローの取得"],
+  "forWho": ["経理や帳簿づけの作業を", "手早く進めたい人に"],
+  "caution": "米国のみ・Webとデスクトップで利用できます",
+  "source": "claude.com/changelog",
+  "icon": "doc",
+  "narration": {
+    "hook": "QuickBooksをClaudeから使えるプラグインが公開されました。",
+    "what": "12月8日から、QuickBooksのデータをClaudeが扱えるようになりました。",
+    "steps": "ポイントは3つ。取引の分類、口座の照合、そして損益などのレポート取得です。",
+    "forWho": "経理や帳簿づけを手早く進めたい人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

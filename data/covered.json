@@ -1,3 +1,13 @@
 [
-  {"date": "2026-12-07", "feature": "Apple WatchでClaudeが使える", "source": "https://claude.com/changelog/claude-comes-to-apple-watch"}
+  {
+    "date": "2026-12-07",
+    "feature": "Apple WatchでClaudeが使える",
+    "source": "https://claude.com/changelog/claude-comes-to-apple-watch"
+  },
+  {
+    "date": "2026-12-09",
+    "id": "20261209-0312",
+    "feature": "Intuit QuickBooks in Claude",
+    "source": "https://claude.com/changelog/intuit-quickbooks-in-claude"
+  }
 ]
