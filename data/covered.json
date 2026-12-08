@@ -9,5 +9,11 @@
     "id": "20261209-0312",
     "feature": "Intuit QuickBooks in Claude",
     "source": "https://claude.com/changelog/intuit-quickbooks-in-claude"
+  },
+  {
+    "date": "2026-12-09",
+    "id": "20261209-0412",
+    "feature": "Claude Tag in Slack（一般提供）",
+    "source": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
   }
 ]

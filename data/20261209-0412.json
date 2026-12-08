@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/9（水）",
+  "released": "2026/12/8",
+  "status": "提供中",
+  "plans": "Team・Enterprise",
+  "hook": ["SlackでClaudeに", "仕事を任せる？"],
+  "what": ["Claude Tagが正式版に", "ベータを卒業しました"],
+  "steps": ["管理者がClaude Tagを設定", "Slackのチャンネルに追加", "スレッドで@Claudeに依頼"],
+  "forWho": ["Slackで依頼や調べものを", "チームで進めたい人に"],
+  "caution": "Team・Enterpriseプランが対象です",
+  "source": "claude.com/changelog",
+  "icon": "chat",
+  "narration": {
+    "hook": "SlackでClaudeに仕事を任せるClaude Tagが、正式版になりました。",
+    "what": "12月8日から、Claude Tagはベータを卒業し、一般提供が始まっています。",
+    "steps": "使い方は3つ。管理者が設定し、チャンネルに追加して、スレッドで@Claudeに頼みます。",
+    "forWho": "Slackでチームの依頼を進めたい人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}
