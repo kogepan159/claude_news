@@ -46,7 +46,11 @@ NO_VOICE=1 node scripts/render_weekly.mjs data/weekly-YYYYMMDD.json out/weekly-Y
 
 ## 4. ホームページに置く
 1. `docs/media/weekly-YYYYMMDD/` に `weekly_bgm.mp4` と `thumb.png` をコピーし、`data/weekly-YYYYMMDD.json`・`data/news_covered.json` と一緒に main に commit して push する（例 `media: 週まとめ YYYY-MM-DD`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。
-2. push から 2 分待ってから（`sleep 120`）、WebFetch でサムネイルの公開URL（`.../media/weekly-YYYYMMDD/thumb.png`）を読み、ページが見つからない（404）ではないことを確かめる。まだなら 60 秒待って読み直す（最大10回）（クラウドのシェルからは github.io に直接つながらないので curl は使わない。WebFetch はつながる。Mac で動かすときは `curl -sI` でもよい）。公開URL: `https://kogepan159.github.io/claude_news/media/weekly-YYYYMMDD/weekly_bgm.mp4`。だめなら予約せず、報告で知らせる。
+2. push から少し待ってから、次のコマンドで公開URL（thumb.png）が 200 になるまで待つ（最大10分。単独の `sleep` はクラウドで止められるので、この形で書く）:
+   ```bash
+   timeout 600 bash -c 'until curl -sfI "{URL}" >/dev/null; do sleep 20; done' && echo published || echo not-published
+   ```
+   not-published のときは、`curl -s "https://api.github.com/repos/kogepan159/claude_news/actions/runs?per_page=3"` で pages ワークフローの結果も見て報告に書く。curl が「403」や名前解決のエラーで github.io につながらないときは、「クラウド環境のネットワーク設定で kogepan159.github.io を許可してください」と報告に書く。公開URL: `https://kogepan159.github.io/claude_news/media/weekly-YYYYMMDD/weekly_bgm.mp4`。だめなら予約せず、報告で知らせる。
 3. 前の週の `docs/media/weekly-*/` が残っていれば `git rm -r` して commit・push する（Metricool は予約時に動画をコピーするので、予約が済んだ週の動画は消してよい）。
 
 ## 5. YouTube に予約する（Metricool）

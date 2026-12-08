@@ -5,11 +5,14 @@ GitHub リポジトリ kogepan159/claude_news で、Anthropic 公式に Claude �
 
 ## 用語
 - **ID**: 今回の実行で作る1本の名前。検知した時刻（JST）で `YYYYMMDD-HHMM`（例 `20261208-0900`）。台本は `data/{ID}.json`、作業フォルダは `out/{ID}`、公開フォルダは `docs/media/{ID}/`。
-- **既知の一覧** `data/seen.json`: `{"items": [{"url": 公式ページのURL, "title": 題名, "date": 公式の公開日 YYYY-MM-DD, "found": 見つけた日時, "action": "posted" | "skipped" | "queued", "id": 作ったときの ID}]}`。ないときは `{"items": []}` として作る。
+- **既知の一覧** `data/seen.json`: `{"items": [{"url": 公式ページのURL, "title": 題名, "date": 公式の公開日 YYYY-MM-DD, "found": 見つけた日時, "action": "made" | "posted" | "skipped" | "queued", "id": 作ったときの ID}]}`。ないときは `{"items": []}` として作る。
 
 ## 準備
 1. このリポジトリの作業コピーで作業する（クラウドでは最初から clone されている作業ディレクトリ）。`git checkout main && git pull --ff-only origin main` で main の最新にする。できなければ何も作らず、報告して終わる。**変更は main に直接 commit・push する**（ホームページは main から公開される。別ブランチや PR は作らない）。
 2. `bash scripts/setup_cloud.sh`（Node の依存と Python の numpy・scipy を入れる）は、新着があって動画を作るときだけ実行する。日本語フォントは `public/fonts` に、ffmpeg は Remotion に同梱されている。
+
+## 0. 予約が済んでいないものを先に片づける（毎回）
+`data/seen.json` に `"action": "made"`（動画と画像は作って push したが、予約がまだ）のものがあれば、新着を確かめる前に、その ID について 6-2 の公開確認と 7 の予約をやり直す。投稿文（caption.txt・x_post.txt・YouTube タイトル）は `data/{ID}.json` から 5 の形で作り直す。予約の時刻の決め方は 7 と同じ（今の時刻が基準）。予約がそろったら `"action": "posted"` に変えて seen.json を commit・push する。公開確認ができなければ made のままにして報告し、1 に進む（その回は新しく作らない）。
 
 ## 1. 新着を確かめる（毎回）
 1. WebFetch で次を読む。
@@ -21,7 +24,7 @@ GitHub リポジトリ kogepan159/claude_news で、Anthropic 公式に Claude �
    - 一般の人やエンジニアが使う機能・モデルの追加や変更（アプリ・Claude Code・API の新機能、新モデル、対応端末や対象プランの拡大など）。管理画面の細かい設定、不具合修正だけ、料金の請求方法だけの変更は対象外にして、seen.json に `"action": "skipped"` で記録する
 3. 新着がなければ、2 で skipped にしたものがあれば seen.json だけ commit・push して（例 `data: 対象外の公式更新を記録`）、「新着なし」と1行だけ報告して終わる。8 の削除も、実行時刻が 9 時台のときだけ行う。
 4. 新着が2つ以上あれば、一般の人への影響が大きいもの（新モデル、全プランや Pro 向けの新機能）を1つだけ今回作る。残りは何も記録しない（次の回で新着として拾う）。
-5. 同じ日（JST）に作ったもの（seen.json の posted で found がその日）がすでに 3 つあれば、今回は作らず、新着をすべて `"action": "queued"` で記録して（週まとめで取り上げる）、報告で「本日の上限3本に達したので週まとめに回しました：{題名}」と知らせて終わる。
+5. 同じ日（JST）に作ったもの（seen.json の made か posted で found がその日）がすでに 3 つあれば、今回は作らず、新着をすべて `"action": "queued"` で記録して（週まとめで取り上げる）、報告で「本日の上限3本に達したので週まとめに回しました：{題名}」と知らせて終わる。
 
 ## 2. 公式ページを読む
 1. 選んだ新着の詳しい公式ページ（changelog の項目からリンクされた claude.com・support.claude.com・anthropic.com・docs の記事）を WebFetch で読む。**台本に書く事実（何ができるか、使い方、対象プラン、ベータかどうか、地域の制限、公開日、数字）はすべてこの公式ページに書いてあることだけにする。** 書いていない操作手順を想像で作らない。手順が書いていなければ、steps は「ポイント3つ」（公式に書いてある事実）にする。
@@ -98,8 +101,12 @@ NO_VOICE=1 node scripts/render.mjs data/{ID}.json out/{ID}
 - **YouTube タイトル**: `【Claude新機能】{hook を1行の問いかけに} #Shorts`（全体50文字程度まで。誇大表現なし）
 
 ## 6. ホームページに置く
-1. `out/{ID}/short_bgm.mp4` と `card_01.png`〜`card_03.png` を `docs/media/{ID}/` にコピーする。`data/{ID}.json`、`data/covered.json` に `{"date": 検知日 YYYY-MM-DD, "id": ID, "feature": 機能名, "source": 公式URL}` を追加したもの、`data/seen.json` に `"action": "posted"` で追加したもの（1-2 で skipped にしたものも）と一緒に main に commit して push する（例 `media: Claude新機能 {ID}`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。
-2. push から 2 分待ってから（`sleep 120`）、WebFetch で画像の公開URL（card_01.png）を読み、ページが見つからない（404）ではないことを確かめる。まだなら 60 秒待って読み直す（GitHub Pages の公開に数分かかる。最大10回）（クラウドのシェルからは github.io に直接つながらないので curl は使わない。WebFetch はつながる。Mac で動かすときは `curl -sI` でもよい）。公開URL: `https://kogepan159.github.io/claude_news/media/{ID}/short_bgm.mp4`、画像は `.../media/{ID}/card_01.png`。だめなら SNS には送らず、報告で知らせる。
+1. `out/{ID}/short_bgm.mp4` と `card_01.png`〜`card_03.png` を `docs/media/{ID}/` にコピーする。`data/{ID}.json`、`data/covered.json` に `{"date": 検知日 YYYY-MM-DD, "id": ID, "feature": 機能名, "source": 公式URL}` を追加したもの、`data/seen.json` に `"action": "made"` で追加したもの（1-2 で skipped にしたものも）と一緒に main に commit して push する（例 `media: Claude新機能 {ID}`）。`out/` と `node_modules/` はコミットしない。push が rejected になったら `git pull --rebase origin main` してから1回だけ再 push する。
+2. push から少し待ってから、次のコマンドで公開URL（card_01.png）が 200 になるまで待つ（最大10分。単独の `sleep` はクラウドで止められるので、この形で書く）:
+   ```bash
+   timeout 600 bash -c 'until curl -sfI "{URL}" >/dev/null; do sleep 20; done' && echo published || echo not-published
+   ```
+   not-published のときは、`curl -s "https://api.github.com/repos/kogepan159/claude_news/actions/runs?per_page=3"` で pages ワークフローの結果も見て報告に書く。curl が「403」や名前解決のエラーで github.io につながらないときは、「クラウド環境のネットワーク設定で kogepan159.github.io を許可してください」と報告に書く。公開URL: `https://kogepan159.github.io/claude_news/media/{ID}/short_bgm.mp4`、画像は `.../media/{ID}/card_01.png`。だめなら SNS には送らず、報告で知らせる。
 
 ## 7. 予約（すべて自動で予約する）
 Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94b00d9631`、TikTok `6af618f962b70b94b00d9985`、X `6af618d962b70b94b00d9878`）と Metricool（blogId `8094465`、Asia/Tokyo）のツールは ToolSearch で読み込む。ID が違えば get_account / list_channels / getBrandSettings で確認し、推測で作らない。
@@ -112,7 +119,8 @@ Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94
 2. Instagram: create_post（同上の指定、text=caption.txt、assets=[{"video":{"url":short_bgm.mp4 の公開URL}}]、metadata={"instagram":{"type":"reel","shouldShareToFeed":true}}）
 3. TikTok: create_post（assets は動画、text=caption.txt、metadata={"tiktok":{"title":YouTube タイトルから「 #Shorts」を除いたもの}}）
 4. YouTube: Metricool の getScheduledPosts で同じタイトルの予約がないか確認してから createScheduledPost（blogId 8094465、date=`YYYY-MM-DDTHH:MM:00+09:00`、info は providers=[{"network":"youtube"}]、media=[short_bgm.mp4 の公開URL]、autoPublish=true、draft=false、publicationDate={"dateTime":"YYYY-MM-DDTHH:MM:00","timezone":"Asia/Tokyo"}、text=caption.txt、youtubeData={"title": YouTube タイトル, "type": "short", "privacy": "public", "tags": 「Claude, 生成AI, AI, 新機能」と機能名など4〜6個, "category": "SCIENCE_TECHNOLOGY", "madeForKids": false}）。
-5. エラーになったら、それ以上は試さず報告で知らせる。
+5. すべての予約がそろったら、seen.json のその項目を `"action": "posted"` に変えて commit・push する（例 `data: {ID} を予約済みにする`）。
+6. エラーになったら、それ以上は試さず報告で知らせる（seen.json は made のままにして、次の回の 0 でやり直す）。
 
 ## 8. 投稿済みの動画・画像の削除（新着を作った回と、9 時台の回だけ）
 `docs/media/` の毎回の作成フォルダ（`YYYYMMDD` か `YYYYMMDD-HHMM` の形のもの。`weekly-` で始まる週まとめのフォルダは週まとめのタスクが消すので触らない）のうち、作成日が実行日より3日以上前で、その動画・画像を使った Buffer の投稿がすべて status "sent" になっているものを `git rm -r` して main に commit・push する（Metricool は予約時に動画をコピーするので判断に含めない）。
