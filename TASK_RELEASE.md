@@ -111,6 +111,8 @@ Buffer（organizationId `6af617897caf608653632bc0`、Instagram `6af6189162b70b94
   - その時刻が 23:00〜翌 7:59 にかかるものは、翌朝（または当日朝）8:00 を基準 T にして同じ間隔で置き直す。
 - 重なりの確認: 各チャンネルで、決めた時刻の前後 90 分以内にすでに予約があれば、その予約の 2 時間後にずらす（ずらした先が 23:00 以降なら翌朝 8:00 以降の空いた時刻にする）。
 - 二重送信の防止: 同じ動画・画像URLの投稿がすでにあれば送らない。
+- **動画・画像は create_post の assets に公開URLをそのまま渡す。`upload_asset` は使わない**（コネクタの権限がなく失敗する。Buffer が公開URLから自分で取りにいく）。
+- Buffer の予約上限は **チャンネルごとに10件**（組織全体ではない）。list_posts でそのチャンネルの scheduled が 10 件あるときだけ、そのチャンネルは送らず報告する。
 1. X: create_post（schedulingType "automatic"、mode "customScheduled"、dueAt、text=x_post.txt、assets=[{"image":{"url":card_01.png の公開URL,"metadata":{"altText":"Claude新機能 {機能名} の説明画像"}}}]）
 2. Instagram: create_post（同上の指定、text=caption.txt、assets=[{"video":{"url":short_bgm.mp4 の公開URL}}]、metadata={"instagram":{"type":"reel","shouldShareToFeed":true}}）
 3. TikTok: create_post（assets は動画、text=caption.txt、metadata={"tiktok":{"title":YouTube タイトルから「 #Shorts」を除いたもの}}）

@@ -57,7 +57,8 @@ NO_VOICE=1 node scripts/render_weekly.mjs data/weekly-YYYYMMDD.json out/weekly-Y
   - publicationDate={"dateTime":"YYYY-MM-DDT20:00:00","timezone":"Asia/Tokyo"}
   - text=概要欄（下の形式）
   - youtubeData={"title": タイトル, "type": "video", "privacy": "public", "tags": ["Claude","生成AI","AI","新機能","Anthropic" と内容に合う語を合わせて6〜10個], "category": "SCIENCE_TECHNOLOGY", "madeForKids": false}
-  - サムネイル（videoThumbnailUrl）は、チャンネルが認証済みでないと予約ごと拒否されるので入れない。thumb.png は報告に添えて、必要なら手で設定してもらう。
+  - 動画は media に公開URLをそのまま渡す（アップロード用のツールは使わない）。
+- サムネイル（videoThumbnailUrl）は、チャンネルが認証済みでないと予約ごと拒否されるので入れない。thumb.png は報告に添えて、必要なら手で設定してもらう。
 - **タイトル**: `【今週のClaude】{目玉の機能}ほか{機能の数}つの新機能とニュース｜{weekLabel}`（全体70文字程度まで。誇大表現なし）
 - **概要欄**:
   ```text
