@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/10（木）",
+  "released": "2026/12/9",
+  "status": "提供中",
+  "plans": "API（Messages API）",
+  "hook": ["ツールの待ち時間も", "Claudeが働く？"],
+  "what": ["実行中のツールを待つ間も", "Claudeが作業を続けられる"],
+  "steps": ["結果を「running」で先に返す", "最終結果は後のメッセージで送る", "waitツールで待機もできる"],
+  "forWho": ["時間のかかるツールを", "使うAPI開発者に"],
+  "caution": "Opus 4.8以降が対象。バッチや一部の組織は対象外です",
+  "source": "claude.com/changelog",
+  "icon": "code",
+  "narration": {
+    "hook": "ツールの完了を待つ間もClaudeが働き続ける、非同期ツールが公開されました。",
+    "what": "12月9日から、Messages APIで、実行中のツールがあることをClaudeに伝えて、結果を後から送れます。",
+    "steps": "ポイントは3つ。runningで先に返し、最終結果は後で送り、waitツールで待機もできます。",
+    "forWho": "時間のかかるツールを使う、API開発者に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

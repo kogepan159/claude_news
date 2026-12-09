@@ -33,5 +33,11 @@
     "id": "20261210-0512",
     "feature": "Explore（ベータ）",
     "source": "https://claude.com/changelog/explore-is-now-in-beta"
+  },
+  {
+    "date": "2026-12-10",
+    "id": "20261210-0712",
+    "feature": "非同期ツール（Async tools）",
+    "source": "https://claude.com/changelog/async-tools-keep-claude-working"
   }
 ]
