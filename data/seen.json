@@ -67,6 +67,13 @@
       "found": "2026-12-10T05:12:00+09:00",
       "action": "posted",
       "id": "20261210-0512"
+    },
+    {
+      "url": "https://claude.com/changelog/ip-allowlist-api-beta",
+      "title": "IP Allowlist API is now available in beta",
+      "date": "2026-12-09",
+      "found": "2026-12-10T06:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
