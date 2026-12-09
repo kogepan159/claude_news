@@ -82,6 +82,13 @@
       "found": "2026-12-10T07:12:00+09:00",
       "action": "posted",
       "id": "20261210-0712"
+    },
+    {
+      "url": "https://claude.com/changelog/unified-claude-works-with-cmek",
+      "title": "Unified Claude now works with your own encryption keys",
+      "date": "2026-12-09",
+      "found": "2026-12-10T08:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
