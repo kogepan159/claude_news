@@ -59,6 +59,14 @@
       "date": "2026-12-09",
       "found": "2026-12-10T03:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/explore-is-now-in-beta",
+      "title": "Explore is now in beta",
+      "date": "2026-12-09",
+      "found": "2026-12-10T05:12:00+09:00",
+      "action": "made",
+      "id": "20261210-0512"
     }
   ]
 }

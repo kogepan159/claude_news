@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/10（木）",
+  "released": "2026/12/9",
+  "status": "ベータ",
+  "plans": "Team・Enterprise",
+  "hook": ["同僚のアーティファクト", "ここで探せる？"],
+  "what": ["Exploreページで共有された", "成果物を探して活用できる"],
+  "steps": ["そのまま使うことができる", "「Make your own」で自分用コピー", "Enterpriseは管理者が有効化"],
+  "forWho": ["同僚が作ったツールを", "活用したいチームに"],
+  "caution": "公開ページはEU・英国では使えません",
+  "source": "claude.com/changelog",
+  "icon": "globe",
+  "narration": {
+    "hook": "同僚が共有したアーティファクトを探せるExploreが、ベータで公開されました。",
+    "what": "12月9日から、Webとデスクトップで、共有されたダッシュボードや計算ツールを探して使えます。",
+    "steps": "ポイントは3つ。そのまま使えて、Make your ownで自分用のコピーを作れます。Enterpriseは管理者が有効にします。",
+    "forWho": "同僚が作ったツールを活用したいTeamやEnterpriseの方に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}
