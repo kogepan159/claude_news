@@ -50,15 +50,8 @@
       "title": "Microsoft 365 connector write tools turning on by default",
       "date": "2026-12-09",
       "found": "2026-12-10T02:12:00+09:00",
-      "action": "made",
+      "action": "posted",
       "id": "20261210-0212"
-    },
-    {
-      "url": "https://claude.com/changelog/security-center-is-generally-available",
-      "title": "Security Center is now generally available",
-      "date": "2026-12-09",
-      "found": "2026-12-10T02:12:00+09:00",
-      "action": "queued"
     }
   ]
 }
