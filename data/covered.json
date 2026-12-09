@@ -15,5 +15,11 @@
     "id": "20261209-0412",
     "feature": "Claude Tag in Slack（一般提供）",
     "source": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
+  },
+  {
+    "date": "2026-12-09",
+    "id": "20261209-1212",
+    "feature": "Claude Tag の読み取り専用GitHubアクセス",
+    "source": "https://claude.com/changelog/claude-tag-read-only-github-access"
   }
 ]
