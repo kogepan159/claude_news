@@ -125,6 +125,14 @@
       "date": "2026-12-09",
       "found": "2026-12-11T02:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+      "title": "Claude Duet is out of research preview",
+      "date": "2026-12-10",
+      "found": "2026-12-11T05:12:00+09:00",
+      "action": "made",
+      "id": "20261211-0512"
     }
   ]
 }

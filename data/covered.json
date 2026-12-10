@@ -45,5 +45,11 @@
     "id": "20261211-0112",
     "feature": "カスタムツールのautoモード（ベータ）",
     "source": "https://claude.com/changelog/auto-mode-for-custom-tools"
+  },
+  {
+    "date": "2026-12-11",
+    "id": "20261211-0512",
+    "feature": "Claude Duet（研究プレビュー終了）",
+    "source": "https://claude.com/changelog/claude-duet-out-of-research-preview"
   }
 ]
