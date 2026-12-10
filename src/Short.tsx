@@ -4,7 +4,6 @@ import {Feature, SceneKey} from './types';
 import {C, CHAPTER, NARR_DELAY, scenesOf, framesOf} from './theme';
 import {Paper, Badge, Footer, Lines, Chip, ease, fit} from './parts';
 import {Icon} from './icons';
-import {Subtitle} from './subtitle';
 
 const fadeOut = (f: number, end: number) => interpolate(f, [end - 8, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
@@ -150,12 +149,10 @@ export const Short: React.FC<Feature> = (d) => {
     const S = SCENE[k];
     const title = CHAPTER[k];
     const no = title ? ++ch : 0;
-    const text = d.narration?.[k];
     const el = (
       <Sequence key={k} from={from} durationInFrames={len}>
         <S d={d} len={len} />
         {title && <Chapter no={no} text={title} />}
-        {text && <Subtitle text={text} speech={d.narrFrames?.[k] ?? len - NARR_DELAY} bottom={300} size={46} maxw={900} lineChars={18} />}
       </Sequence>
     );
     from += len;
