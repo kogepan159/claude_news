@@ -89,6 +89,13 @@
       "date": "2026-12-09",
       "found": "2026-12-10T08:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/workload-authorization-grant-beta",
+      "title": "Workload Authorization Grant is now available in beta",
+      "date": "2026-12-08",
+      "found": "2026-12-11T00:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
