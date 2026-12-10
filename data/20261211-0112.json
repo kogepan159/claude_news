@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/11（金）",
+  "released": "2026/12/9",
+  "status": "ベータ",
+  "plans": "API（Managed Agents）",
+  "hook": ["カスタムツールにも", "autoモード？"],
+  "what": ["Managed Agentsのカスタムツールで", "autoの権限ポリシーが使える"],
+  "steps": ["安全な呼び出しは自動で許可", "高リスクな呼び出しは拒否", "判断できないときは確認を求める"],
+  "forWho": ["Managed Agentsを使う", "API開発者や管理者に"],
+  "caution": "ベータです。古いSDKだと拒否した呼び出しが実行される恐れがあります",
+  "source": "claude.com/changelog",
+  "icon": "shield",
+  "narration": {
+    "hook": "カスタムツールで使えるautoモードが公開されました。",
+    "what": "12月9日から、Managed Agentsのカスタムツールで、autoの権限ポリシーが使えます。",
+    "steps": "ポイントは3つ。安全な呼び出しは許可、高リスクは拒否、判断できないときは確認を求めます。",
+    "forWho": "Managed Agentsを使う、API開発者に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

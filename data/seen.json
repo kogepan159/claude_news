@@ -96,6 +96,28 @@
       "date": "2026-12-08",
       "found": "2026-12-11T00:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/auto-mode-for-custom-tools",
+      "title": "Auto mode for custom tools",
+      "date": "2026-12-09",
+      "found": "2026-12-11T01:12:00+09:00",
+      "action": "made",
+      "id": "20261211-0112"
+    },
+    {
+      "url": "https://claude.com/changelog/compliance-api-sensitivity-labels-beta",
+      "title": "Compliance API now shows Microsoft Purview sensitivity labels in beta",
+      "date": "2026-12-09",
+      "found": "2026-12-11T01:12:00+09:00",
+      "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/usage-tags-desktop-third-party-clouds-beta",
+      "title": "Cowork usage tags are now in beta on third-party clouds",
+      "date": "2026-12-08",
+      "found": "2026-12-11T01:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }

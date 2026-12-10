@@ -39,5 +39,11 @@
     "id": "20261210-0712",
     "feature": "非同期ツール（Async tools）",
     "source": "https://claude.com/changelog/async-tools-keep-claude-working"
+  },
+  {
+    "date": "2026-12-11",
+    "id": "20261211-0112",
+    "feature": "カスタムツールのautoモード（ベータ）",
+    "source": "https://claude.com/changelog/auto-mode-for-custom-tools"
   }
 ]
