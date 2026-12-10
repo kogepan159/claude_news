@@ -118,6 +118,13 @@
       "date": "2026-12-08",
       "found": "2026-12-11T01:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/admins-can-now-audit-connectors",
+      "title": "Manage connector requests through the APIs",
+      "date": "2026-12-09",
+      "found": "2026-12-11T02:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
