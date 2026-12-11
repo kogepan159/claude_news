@@ -148,6 +148,13 @@
       "found": "2026-12-11T12:12:00+09:00",
       "action": "posted",
       "id": "20261211-1212"
+    },
+    {
+      "url": "https://claude.com/changelog/project-tags-admin-api-beta",
+      "title": "Admin API for project tags is now available",
+      "date": "2026-12-10",
+      "found": "2026-12-11T23:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
