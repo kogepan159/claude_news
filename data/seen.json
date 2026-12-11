@@ -162,6 +162,13 @@
       "date": "2026-12-11",
       "found": "2026-12-12T02:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/dispatch-is-now-retired",
+      "title": "Dispatch in Claude Cowork is now retired",
+      "date": "2026-12-11",
+      "found": "2026-12-12T03:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
