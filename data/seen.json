@@ -133,6 +133,13 @@
       "found": "2026-12-11T05:12:00+09:00",
       "action": "posted",
       "id": "20261211-0512"
+    },
+    {
+      "url": "https://claude.com/changelog/lock-effort-level",
+      "title": "Admins can now lock effort level in Claude Code",
+      "date": "2026-12-08",
+      "found": "2026-12-11T11:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
