@@ -140,6 +140,14 @@
       "date": "2026-12-08",
       "found": "2026-12-11T11:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/accept-artifact-invites-existing-account",
+      "title": "Accept artifact invites with your existing Claude account",
+      "date": "2026-12-10",
+      "found": "2026-12-11T12:12:00+09:00",
+      "action": "made",
+      "id": "20261211-1212"
     }
   ]
 }
