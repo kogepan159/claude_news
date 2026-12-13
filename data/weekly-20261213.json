@@ -1,0 +1,221 @@
+{
+ "weekLabel": "12/7〜12/13",
+ "title": [
+  "Apple Watch対応ほか",
+  "今週のClaude"
+ ],
+ "scenes": [
+  {
+   "id": "title",
+   "kind": "title",
+   "narration": "今週はApple Watch対応やClaude Tagの正式版など、11個の新機能と、AnthropicのAIリスク評価の更新などのニュースをまとめます。"
+  },
+  {
+   "id": "f1",
+   "kind": "feature",
+   "chapter": "Apple WatchでClaudeが使える",
+   "title": "Apple Watchで音声会話ができる",
+   "date": "12/1 公開・提供中",
+   "plans": "全プラン",
+   "points": [
+    "iPhoneのClaudeアプリを最新にする",
+    "Apple WatchでClaudeを開く",
+    "話しかけて質問する"
+   ],
+   "icon": "watch",
+   "source": "claude.com/changelog",
+   "narration": "手首のApple Watchから、Claudeと音声で会話できるようになりました。iPhoneのアプリを最新にして、Watchで開き、話しかけます。全プランが対象です。Enterpriseでは初期設定がオフです。"
+  },
+  {
+   "id": "f2",
+   "kind": "feature",
+   "chapter": "Plugins ページ（Enterprise）",
+   "title": "EnterpriseにPluginsページが登場",
+   "date": "12/7 公開・提供中",
+   "plans": "Enterprise",
+   "points": [
+    "スキルとコネクタをまとめて確認",
+    "サイドバーのCustomizeに代わる",
+    "WebとデスクトップでON、順次展開"
+   ],
+   "icon": "desktop",
+   "source": "claude.com/changelog",
+   "narration": "Enterpriseプランで、追加したスキルやコネクタをプラグインとして一覧できるPluginsページが使えます。サイドバーのCustomizeの代わりです。順次の提供なので、すぐ表示されない場合があります。"
+  },
+  {
+   "id": "f3",
+   "kind": "feature",
+   "chapter": "Claude TagのGitHub読み取り専用",
+   "title": "Claude Tagを読み取り専用GitHubで",
+   "date": "12/7 公開・提供中",
+   "plans": "Team・Enterprise",
+   "points": [
+    "組織設定でClaude Tagを開く",
+    "Claudeのアクセスを選ぶ",
+    "リポジトリをRead-onlyに"
+   ],
+   "icon": "shield",
+   "source": "claude.com/changelog",
+   "narration": "Claude TagのGitHub連携を、読み取り専用にできるようになりました。管理者が組織設定でリポジトリをRead-onlyにすると、コードを変更させずに質問に答えさせられます。TeamとEnterpriseが対象です。"
+  },
+  {
+   "id": "f4",
+   "kind": "feature",
+   "chapter": "QuickBooksをClaudeから",
+   "title": "QuickBooksのデータをClaudeが扱える",
+   "date": "12/8 公開・提供中",
+   "plans": "全プラン（米国のみ）",
+   "points": [
+    "取引の分類と請求書の照合",
+    "銀行明細との口座照合",
+    "損益・キャッシュフローの取得"
+   ],
+   "icon": "doc",
+   "source": "claude.com/changelog",
+   "narration": "QuickBooksのデータを、Claudeが扱えるプラグインが公開されました。取引の分類、口座の照合、損益などのレポート取得ができます。米国のみで、Webとデスクトップで使えます。"
+  },
+  {
+   "id": "f5",
+   "kind": "feature",
+   "chapter": "Claude Tag正式版",
+   "title": "Claude Tagがベータを卒業",
+   "date": "12/8 公開・提供中",
+   "plans": "Team・Enterprise",
+   "points": [
+    "管理者がClaude Tagを設定",
+    "Slackのチャンネルに追加",
+    "スレッドで@Claudeに依頼"
+   ],
+   "icon": "chat",
+   "source": "claude.com/changelog",
+   "narration": "SlackでClaudeに仕事を任せるClaude Tagが、ベータを卒業して一般提供になりました。管理者が設定し、チャンネルに追加して、スレッドで@Claudeに頼みます。TeamとEnterpriseが対象です。"
+  },
+  {
+   "id": "f6",
+   "kind": "feature",
+   "chapter": "Microsoft 365の書き込みツール",
+   "title": "書き込みツールが順次オンに",
+   "date": "12/9 公開・提供中",
+   "plans": "Team・Enterprise",
+   "points": [
+    "対象は11/9前に追加した組織",
+    "ブロック済みはそのまま維持",
+    "管理画面のコネクタで確認"
+   ],
+   "icon": "mail",
+   "source": "claude.com/changelog",
+   "narration": "Microsoft 365コネクタの書き込みツールが、「毎回確認」の設定で順次オンになります。11月9日より前に追加した組織が対象で、ブロック済みは維持されます。管理者は設定の確認がおすすめです。"
+  },
+  {
+   "id": "f7",
+   "kind": "feature",
+   "chapter": "Explore（ベータ）",
+   "title": "共有された成果物を探して使える",
+   "date": "12/9 公開・ベータ",
+   "plans": "Team・Enterprise",
+   "points": [
+    "そのまま使うことができる",
+    "「Make your own」で自分用コピー",
+    "Enterpriseは管理者が有効化"
+   ],
+   "icon": "globe",
+   "source": "claude.com/changelog",
+   "narration": "同僚が共有したアーティファクトを探せるExploreページが、ベータで始まりました。そのまま使うことも、Make your ownで自分用にコピーすることもできます。公開ページはEUと英国では使えません。"
+  },
+  {
+   "id": "f8",
+   "kind": "feature",
+   "chapter": "非同期ツール（API）",
+   "title": "ツールの待ち時間もClaudeが作業",
+   "date": "12/9 公開・提供中",
+   "plans": "API（Messages API）",
+   "points": [
+    "結果を「running」で先に返す",
+    "最終結果は後のメッセージで送る",
+    "waitツールで待機もできる"
+   ],
+   "icon": "code",
+   "source": "claude.com/changelog",
+   "narration": "Messages APIで、実行中のツールがあることを先に伝えて、結果を後から送れるようになりました。その間もClaudeは作業を続けられます。Opus 4.8以降が対象で、バッチなどは対象外です。"
+  },
+  {
+   "id": "f9",
+   "kind": "feature",
+   "chapter": "カスタムツールのautoモード",
+   "title": "カスタムツールでautoの権限ポリシー",
+   "date": "12/9 公開・ベータ",
+   "plans": "API（Managed Agents）",
+   "points": [
+    "安全な呼び出しは自動で許可",
+    "高リスクな呼び出しは拒否",
+    "判断できないときは確認を求める"
+   ],
+   "icon": "shield",
+   "source": "claude.com/changelog",
+   "narration": "Managed Agentsのカスタムツールで、autoの権限ポリシーが使えるようになりました。安全な呼び出しは許可、高リスクは拒否、判断できないときは確認を求めます。ベータで、古いSDKでは注意が必要です。"
+  },
+  {
+   "id": "f10",
+   "kind": "feature",
+   "chapter": "Claude Duet 待ち行列なし",
+   "title": "Duetの研究プレビューが終了",
+   "date": "12/10 公開・提供中",
+   "plans": "Pro・Max・Ultra・Team",
+   "points": [
+    "Claudeアカウントでサインイン",
+    "メールやカレンダーなどを接続",
+    "やりたいことを伝える"
+   ],
+   "icon": "mail",
+   "source": "claude.com/changelog",
+   "narration": "メールや予定を見て先回りするClaude Duetが、研究プレビューを終了しました。サインインして、メールなどを接続し、やりたいことを伝えます。EEA・英国・スイスは未対応です。"
+  },
+  {
+   "id": "f11",
+   "kind": "feature",
+   "chapter": "アーティファクトの招待",
+   "title": "別アドレス宛ての招待も受けられる",
+   "date": "12/10 公開・提供中",
+   "plans": "Pro・Max・Ultraのアーティファクト",
+   "points": [
+    "招待を開く",
+    "使いたいアカウントでサインイン",
+    "招待を承諾する"
+   ],
+   "icon": "mail",
+   "source": "claude.com/changelog",
+   "narration": "アーティファクトの招待を、招待されたアドレスと違う今のアカウントでも承諾できるようになりました。複数のメールを使い分ける人に便利です。会社ドメインの制限は引き続き適用されます。"
+  },
+  {
+   "id": "news",
+   "kind": "news",
+   "chapter": "今週のClaudeニュース",
+   "news": [
+    {
+     "title": "リスク評価を更新",
+     "note": "不整合リスクは「低」、AI R&Dは「不確実」に",
+     "source": "Anthropic（12/10）",
+     "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
+     "title": "暗号の弱点で共同声明",
+     "note": "OpenAIと共同。移行を2027年前半に前倒し",
+     "source": "Anthropic（12/5）",
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+     "title": "能力の測り方を提案",
+     "note": "事前学習ロス曲線を公開、複数指標を提案",
+     "source": "Anthropic（12/4）",
+     "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    }
+   ],
+   "narration": "最後に今週のニュースです。Anthropicは12月10日、8月のリスク報告の評価を更新し、不整合リスクを低、AI研究開発の自動化リスクを不確実としました。12月5日にはOpenAIと、暗号の弱点に関する共同声明を出しています。12月4日には、能力を測る指標についての寄稿と、事前学習ロス曲線の公開もありました。"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "narration": "新機能が出たら、ショート動画ですぐ解説しています。よかったらチャンネル登録をお願いします。"
+  }
+ ]
+}
