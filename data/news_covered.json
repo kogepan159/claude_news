@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "date": "2026-12-13",
+  "title": "リスク評価を更新（不整合リスク・AI R&Dリスク）",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/news/risk-report-updates"
+ },
+ {
+  "date": "2026-12-13",
+  "title": "暗号の弱点でOpenAIと共同声明",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+ },
+ {
+  "date": "2026-12-13",
+  "title": "能力の測り方を提案（事前学習ロス曲線を公開）",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+ }
+]
