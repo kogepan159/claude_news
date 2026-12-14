@@ -206,6 +206,14 @@
       "found": "2026-12-15T03:12:00+09:00",
       "action": "posted",
       "id": "20261215-0312"
+    },
+    {
+      "url": "https://claude.com/changelog/move-chats-into-projects",
+      "title": "Move chats into projects",
+      "date": "2026-12-14",
+      "found": "2026-12-15T05:12:00+09:00",
+      "action": "made",
+      "id": "20261215-0512"
     }
   ]
 }

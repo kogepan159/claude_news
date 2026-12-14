@@ -75,5 +75,11 @@
     "id": "20261215-0312",
     "feature": "ホーム画面ウィジェットをClaudeに依頼",
     "source": "https://claude.com/changelog/home-screen-widgets-from-claude"
+  },
+  {
+    "date": "2026-12-15",
+    "id": "20261215-0512",
+    "feature": "チャットをプロジェクトへ移動",
+    "source": "https://claude.com/changelog/move-chats-into-projects"
   }
 ]
