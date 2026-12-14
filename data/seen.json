@@ -214,6 +214,13 @@
       "found": "2026-12-15T05:12:00+09:00",
       "action": "posted",
       "id": "20261215-0512"
+    },
+    {
+      "url": "https://claude.com/changelog/plugins-api-is-generally-available",
+      "title": "Plugins API is now generally available",
+      "date": "2026-12-14",
+      "found": "2026-12-15T06:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
