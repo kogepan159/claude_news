@@ -191,6 +191,13 @@
       "date": "2026-12-10",
       "found": "2026-12-14T12:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/auto-model-router-beta",
+      "title": "Model router now available in beta",
+      "date": "2026-12-14",
+      "found": "2026-12-15T02:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
