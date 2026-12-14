@@ -221,6 +221,13 @@
       "date": "2026-12-14",
       "found": "2026-12-15T06:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/home-in-organization-settings",
+      "title": "Home is now available in Organization settings",
+      "date": "2026-12-14",
+      "found": "2026-12-15T07:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
