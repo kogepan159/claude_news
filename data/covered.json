@@ -69,5 +69,11 @@
     "id": "20261214-1212",
     "feature": "VS Codeのターミナルとタブについて質問",
     "source": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+  },
+  {
+    "date": "2026-12-15",
+    "id": "20261215-0312",
+    "feature": "ホーム画面ウィジェットをClaudeに依頼",
+    "source": "https://claude.com/changelog/home-screen-widgets-from-claude"
   }
 ]

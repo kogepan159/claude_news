@@ -198,6 +198,14 @@
       "date": "2026-12-14",
       "found": "2026-12-15T02:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/home-screen-widgets-from-claude",
+      "title": "Ask Claude for a Home Screen widget",
+      "date": "2026-12-14",
+      "found": "2026-12-15T03:12:00+09:00",
+      "action": "made",
+      "id": "20261215-0312"
     }
   ]
 }
