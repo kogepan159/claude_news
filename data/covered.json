@@ -57,5 +57,11 @@
     "id": "20261211-1212",
     "feature": "アーティファクトの招待を既存アカウントで承諾",
     "source": "https://claude.com/changelog/accept-artifact-invites-existing-account"
+  },
+  {
+    "date": "2026-12-14",
+    "id": "20261214-1212",
+    "feature": "VS Codeのターミナルとタブについて質問",
+    "source": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
   }
 ]
