@@ -176,6 +176,21 @@
       "date": "2026-12-11",
       "found": "2026-12-14T09:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs",
+      "title": "Ask about your VS Code terminal",
+      "date": "2026-12-13",
+      "found": "2026-12-14T12:12:00+09:00",
+      "action": "made",
+      "id": "20261214-1212"
+    },
+    {
+      "url": "https://claude.com/changelog/new-menu-in-organization-settings",
+      "title": "Organization settings has a new menu",
+      "date": "2026-12-10",
+      "found": "2026-12-14T12:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
