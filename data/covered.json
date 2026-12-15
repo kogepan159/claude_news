@@ -93,5 +93,11 @@
     "id": "20261216-0312",
     "feature": "Claude Desktop の SSH セッション（GA）",
     "source": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available"
+  },
+  {
+    "date": "2026-12-16",
+    "id": "20261216-0412",
+    "feature": "Salesforce in Claude（GA）",
+    "source": "https://claude.com/changelog/salesforce-in-claude-is-generally-available"
   }
 ]

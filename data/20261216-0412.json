@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/16（水）",
+  "released": "2026/12/15",
+  "status": "提供中（GA）",
+  "plans": "Team・Enterprise",
+  "hook": ["SalesforceがClaudeで", "使えるように？"],
+  "what": ["営業スキルにマーケ等が加わり", "Claudeから更新まで可能"],
+  "steps": ["管理者がSalesforceを接続", "Customize>Pluginsで追加", "自分のアカウントでサインイン"],
+  "forWho": ["Salesforceで営業や", "マーケを担当する人に"],
+  "caution": "既存のSalesforce権限の範囲内で動作します",
+  "source": "claude.com/changelog",
+  "icon": "globe",
+  "narration": {
+    "hook": "Salesforce in Claudeが、正式に公開されました。",
+    "what": "12月15日から、マーケティングなどのスキルが加わり、Claudeから取引先の調査や商談準備、Salesforceの更新ができます。",
+    "steps": "使い方は3つ。管理者がSalesforceを接続し、プラグインを追加して、自分のアカウントでサインインします。",
+    "forWho": "TeamやEnterpriseでSalesforceを使う人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

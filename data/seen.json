@@ -244,6 +244,14 @@
       "found": "2026-12-16T03:12:00+09:00",
       "action": "posted",
       "id": "20261216-0312"
+    },
+    {
+      "url": "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
+      "title": "Salesforce in Claude is now generally available",
+      "date": "2026-12-15",
+      "found": "2026-12-16T04:12:00+09:00",
+      "action": "made",
+      "id": "20261216-0412"
     }
   ]
 }
