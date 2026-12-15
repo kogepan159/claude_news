@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/15（火）",
+  "released": "2026/12/14",
+  "status": "提供中",
+  "plans": "全プラン（Free〜Enterprise）",
+  "hook": ["Claude Designが、", "Claudeの中に？"],
+  "what": ["どのチャットからでも", "デザインを始められる"],
+  "steps": ["チャットやClaude Codeから開始", "Artifactsページからも開始", "新しいデザインは広いキャンバスで開く"],
+  "forWho": ["チャットの流れで", "デザインしたい人に"],
+  "caution": "旧サイトは12/14に終了。旧チャットは移行されません",
+  "source": "claude.com/changelog",
+  "icon": "spark",
+  "narration": {
+    "hook": "Claude Designが、Claudeの中に組み込まれました。",
+    "what": "12月14日から、どのチャットからでもデザインを始められるようになりました。",
+    "steps": "ポイントは3つ。チャットやClaude Codeから始められ、Artifactsページからも始められ、新しいデザインは広いキャンバスで開きます。",
+    "forWho": "チャットの流れでデザインしたい人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

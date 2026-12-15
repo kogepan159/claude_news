@@ -228,6 +228,14 @@
       "date": "2026-12-14",
       "found": "2026-12-15T07:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/claude-design-built-into-claude",
+      "title": "Claude Design is now built into Claude",
+      "date": "2026-12-14",
+      "found": "2026-12-15T13:12:00+09:00",
+      "action": "made",
+      "id": "20261215-1312"
     }
   ]
 }

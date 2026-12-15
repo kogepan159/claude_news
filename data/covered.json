@@ -81,5 +81,11 @@
     "id": "20261215-0512",
     "feature": "チャットをプロジェクトへ移動",
     "source": "https://claude.com/changelog/move-chats-into-projects"
+  },
+  {
+    "date": "2026-12-15",
+    "id": "20261215-1312",
+    "feature": "Claude Design が Claude に統合",
+    "source": "https://claude.com/changelog/claude-design-built-into-claude"
   }
 ]
