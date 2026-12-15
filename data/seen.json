@@ -274,6 +274,13 @@
       "date": "2026-12-15",
       "found": "2026-12-16T07:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+      "title": "Voice conversations in Claude Code",
+      "date": "2026-12-15",
+      "found": "2026-12-16T08:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
