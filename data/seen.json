@@ -267,6 +267,13 @@
       "date": "2026-12-15",
       "found": "2026-12-16T06:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/claude-profiles-on-max-plans",
+      "title": "Claude profiles now available on Max plans",
+      "date": "2026-12-15",
+      "found": "2026-12-16T07:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
