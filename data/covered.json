@@ -87,5 +87,11 @@
     "id": "20261215-1312",
     "feature": "Claude Design が Claude に統合",
     "source": "https://claude.com/changelog/claude-design-built-into-claude"
+  },
+  {
+    "date": "2026-12-16",
+    "id": "20261216-0312",
+    "feature": "Claude Desktop の SSH セッション（GA）",
+    "source": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available"
   }
 ]

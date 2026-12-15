@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/16（水）",
+  "released": "2026/12/15",
+  "status": "提供中（GA）",
+  "plans": "Pro・Max・Ultra・Team・Enterprise",
+  "hook": ["Claude Codeを", "リモートPCで？"],
+  "what": ["Desktopのコードタブから", "リモート機でも動かせる"],
+  "steps": ["環境セレクタを開く", "「Add SSH connection」を選ぶ", "リモートのフォルダを選ぶ"],
+  "forWho": ["自分で管理する別マシンで", "Claude Codeを使いたい人に"],
+  "caution": "リモート機でユーザーとして実行されるため、信頼できるマシンで使用",
+  "source": "claude.com/changelog",
+  "icon": "desktop",
+  "narration": {
+    "hook": "Claude Desktopで、SSHセッションが正式に公開されました。",
+    "what": "12月15日から、コードタブでClaude Codeを、自分で管理するリモートマシンで動かせます。Linux、macOS、Windowsに対応です。",
+    "steps": "使い方は3つ。環境セレクタを開き、Add SSH connectionを選び、リモートのフォルダを選びます。",
+    "forWho": "別のマシンでClaude Codeを使いたい人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}
