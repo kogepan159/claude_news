@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/16（水）",
+  "released": "2026/12/15",
+  "status": "ベータ",
+  "plans": "Pro・Max・Ultra",
+  "hook": ["Claude Codeが", "MCPのイベントに反応？"],
+  "what": ["MCPサーバーのイベントを", "Claude Codeが購読できる"],
+  "steps": ["v2.1.345以降を起動", "ローカルのターミナルで実行", "環境変数を1に設定"],
+  "forWho": ["Claude Codeで開発し", "MCPを使う人に"],
+  "caution": "オプトインのベータで、仕様は変わる可能性があります",
+  "source": "claude.com/changelog",
+  "icon": "code",
+  "narration": {
+    "hook": "Claude CodeがMCPのイベントに反応できるように。ベータが公開されました。",
+    "what": "12月15日から、MCPサーバーのイベントを購読でき、ビルド完了などが届くとClaudeが動けます。",
+    "steps": "使い方は3つ。バージョン2.1.345以降を、ローカルのターミナルで起動し、環境変数を1にします。",
+    "forWho": "Claude CodeでMCPを使う開発者に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

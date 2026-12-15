@@ -252,6 +252,14 @@
       "found": "2026-12-16T04:12:00+09:00",
       "action": "posted",
       "id": "20261216-0412"
+    },
+    {
+      "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+      "title": "MCP events are now in beta in Claude Code",
+      "date": "2026-12-15",
+      "found": "2026-12-16T05:12:00+09:00",
+      "action": "made",
+      "id": "20261216-0512"
     }
   ]
 }
