@@ -260,6 +260,13 @@
       "found": "2026-12-16T05:12:00+09:00",
       "action": "posted",
       "id": "20261216-0512"
+    },
+    {
+      "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code",
+      "title": "/buddy is back",
+      "date": "2026-12-15",
+      "found": "2026-12-16T06:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
