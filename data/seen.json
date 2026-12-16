@@ -303,6 +303,14 @@
       "date": "2026-12-16",
       "found": "2026-12-17T02:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/claude-for-word-redlining",
+      "title": "Claude for Word now lists its redlines in one place",
+      "date": "2026-12-16",
+      "found": "2026-12-17T03:12:00+09:00",
+      "action": "made",
+      "id": "20261217-0312"
     }
   ]
 }
