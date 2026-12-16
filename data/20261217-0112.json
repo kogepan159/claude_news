@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/17（木）",
+  "released": "2026/12/14",
+  "status": "提供中",
+  "plans": "全プラン（Team等は設定次第）",
+  "hook": ["Claude Docsが", "アカウントなしで開ける？"],
+  "what": ["リンク共有のDocsを", "ログインなしで閲覧できる"],
+  "steps": ["Claude Docを開く", "Shareをクリック", "Anyone with the linkを選ぶ"],
+  "forWho": ["Docsを社外の人にも", "見せたい人に"],
+  "caution": "ほとんどの新規Docが対象で、閲覧のみ。Team等は管理者設定に従います",
+  "source": "claude.com/changelog",
+  "icon": "doc",
+  "narration": {
+    "hook": "Claude Docsのリンクが、アカウントなしで開けるように。公開されました。",
+    "what": "12月14日から、リンク共有した新しいDocsを、アカウントのない人も閲覧できます。",
+    "steps": "使い方は3つ。Docを開き、Shareを押して、Anyone with the linkを選びます。",
+    "forWho": "社外の人にDocsを見せたい人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

@@ -288,6 +288,14 @@
       "date": "2026-12-15",
       "found": "2026-12-16T13:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/claude-docs-links-open-without-an-account",
+      "title": "Claude Docs links can now open without an account",
+      "date": "2026-12-14",
+      "found": "2026-12-17T01:12:00+09:00",
+      "action": "made",
+      "id": "20261217-0112"
     }
   ]
 }
