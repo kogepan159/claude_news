@@ -319,6 +319,41 @@
       "found": "2026-12-17T04:12:00+09:00",
       "action": "posted",
       "id": "20261217-0412"
+    },
+    {
+      "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available",
+      "title": "Sign in to plugins with your Claude account",
+      "date": "2026-12-16",
+      "found": "2026-12-17T05:12:00+09:00",
+      "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+      "title": "OpenTelemetry for the Claude Platform is generally available",
+      "date": "2026-12-16",
+      "found": "2026-12-17T05:12:00+09:00",
+      "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/rust-sdk-for-claude-api",
+      "title": "Rust SDK for the Claude API is now available",
+      "date": "2026-12-16",
+      "found": "2026-12-17T05:12:00+09:00",
+      "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/security-center-covers-microsoft-365",
+      "title": "Security center now covers Claude for Microsoft 365",
+      "date": "2026-12-16",
+      "found": "2026-12-17T05:12:00+09:00",
+      "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+      "title": "MCP tunnels are now generally available on Claude Enterprise",
+      "date": "2026-12-16",
+      "found": "2026-12-17T05:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
