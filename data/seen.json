@@ -296,6 +296,13 @@
       "found": "2026-12-17T01:12:00+09:00",
       "action": "posted",
       "id": "20261217-0112"
+    },
+    {
+      "url": "https://claude.com/changelog/desktop-3p-mcp-file-transfers",
+      "title": "You can now send and save files with managed MCP servers",
+      "date": "2026-12-16",
+      "found": "2026-12-17T02:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
