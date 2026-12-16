@@ -281,6 +281,13 @@
       "date": "2026-12-15",
       "found": "2026-12-16T08:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available",
+      "title": "Design and Slides are now generally available in Claude Desktop on 3P",
+      "date": "2026-12-15",
+      "found": "2026-12-16T13:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
