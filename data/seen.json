@@ -311,6 +311,14 @@
       "found": "2026-12-17T03:12:00+09:00",
       "action": "posted",
       "id": "20261217-0312"
+    },
+    {
+      "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
+      "title": "Claude for PowerPoint now builds slides in parallel",
+      "date": "2026-12-16",
+      "found": "2026-12-17T04:12:00+09:00",
+      "action": "made",
+      "id": "20261217-0412"
     }
   ]
 }

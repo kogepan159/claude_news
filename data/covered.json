@@ -117,5 +117,11 @@
     "id": "20261217-0312",
     "feature": "Claude for Word の変更履歴一覧",
     "source": "https://claude.com/changelog/claude-for-word-redlining"
+  },
+  {
+    "date": "2026-12-17",
+    "id": "20261217-0412",
+    "feature": "Claude for PowerPoint のスライド並列作成",
+    "source": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
   }
 ]
