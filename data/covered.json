@@ -111,5 +111,11 @@
     "id": "20261217-0112",
     "feature": "Claude Docs のリンクをアカウントなしで閲覧",
     "source": "https://claude.com/changelog/claude-docs-links-open-without-an-account"
+  },
+  {
+    "date": "2026-12-17",
+    "id": "20261217-0312",
+    "feature": "Claude for Word の変更履歴一覧",
+    "source": "https://claude.com/changelog/claude-for-word-redlining"
   }
 ]

@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/17（木）",
+  "released": "2026/12/16",
+  "status": "提供中",
+  "plans": "Pro・Max・Team・Enterprise",
+  "hook": ["Claude for Wordが", "相手の修正を整理？"],
+  "what": ["相手の修正案を読み", "変更履歴を一覧にする"],
+  "steps": ["相手の修正にClaudeを使う", "変更が追跡履歴で戻る", "一覧で承認か却下を選ぶ"],
+  "forWho": ["契約書などの修正を", "確認する人に"],
+  "caution": "Claude for Wordアドインでの提供です。詳しくは公式の案内で確認してください",
+  "source": "claude.com/changelog",
+  "icon": "doc",
+  "narration": {
+    "hook": "Claude for Wordが、相手の修正をまとめて見せてくれます。公開されました。",
+    "what": "12月16日から、相手の修正案をClaudeが読み、変更を追跡履歴の一覧で返します。",
+    "steps": "ポイントは3つ。Claudeに相手の修正を任せ、変更履歴で受け取り、一覧で承認か却下を選びます。",
+    "forWho": "契約書などの修正を確認する人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}
