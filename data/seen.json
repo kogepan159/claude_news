@@ -390,6 +390,14 @@
       "found": "2026-12-18T04:12:00+09:00",
       "action": "posted",
       "id": "20261218-0412"
+    },
+    {
+      "url": "https://claude.com/changelog/connect-multiple-google-accounts",
+      "title": "Connect multiple Google accounts",
+      "date": "2026-12-16",
+      "found": "2026-12-18T05:12:00+09:00",
+      "action": "made",
+      "id": "20261218-0512"
     }
   ]
 }

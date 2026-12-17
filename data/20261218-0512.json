@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/18（金）",
+  "released": "2026/12/16",
+  "status": "ベータ",
+  "plans": "Free・Pro・Max",
+  "hook": ["Googleアカウント", "複数つなげる？"],
+  "what": ["GmailやカレンダーなどGoogleを", "複数アカウント接続できる"],
+  "steps": ["Gmail・カレンダー・Driveが対象", "Customizeで別のアカウントを追加", "全受信箱の検索や予定調整に"],
+  "forWho": ["仕事用と個人用など", "複数のGoogleを使う人に"],
+  "caution": "ベータ提供です。claude.ai・デスクトップ・iOS・Androidで使えます",
+  "source": "claude.com/changelog",
+  "icon": "mail",
+  "narration": {
+    "hook": "Googleアカウントを複数つなげられる新機能が公開されました。",
+    "what": "12月16日から、Gmail、Googleカレンダー、Driveを複数のアカウントで接続できます。",
+    "steps": "ポイントは3つ。対象はGmail、カレンダー、Drive。Customizeで別のアカウントを追加します。",
+    "forWho": "複数のGoogleアカウントを使い分けている人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

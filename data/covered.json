@@ -129,5 +129,11 @@
     "id": "20261218-0412",
     "feature": "Dictate with quick write（どこでも音声入力）",
     "source": "https://claude.com/changelog/dictate-with-quick-write"
+  },
+  {
+    "date": "2026-12-18",
+    "id": "20261218-0512",
+    "feature": "Connect multiple Google accounts（Googleアカウントを複数接続）",
+    "source": "https://claude.com/changelog/connect-multiple-google-accounts"
   }
 ]
