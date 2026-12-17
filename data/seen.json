@@ -382,6 +382,14 @@
       "date": "2026-12-17",
       "found": "2026-12-18T03:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/dictate-with-quick-write",
+      "title": "Dictate with quick write",
+      "date": "2026-12-17",
+      "found": "2026-12-18T04:12:00+09:00",
+      "action": "made",
+      "id": "20261218-0412"
     }
   ]
 }

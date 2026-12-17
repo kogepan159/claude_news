@@ -1,0 +1,20 @@
+{
+  "dateLabel": "12/18（金）",
+  "released": "2026/12/17",
+  "status": "ベータ",
+  "plans": "Free・Pro・Max・Ultra",
+  "hook": ["どのアプリでも", "声で入力できる？"],
+  "what": ["Claudeに話すだけで", "カーソル位置に入力"],
+  "steps": ["設定でDictate anywhereをオン", "右Cmd/右Ctrlを押して話す", "言い直しも整えて入力"],
+  "forWho": ["文章をキーボードより", "声で書きたい人に"],
+  "caution": "ベータ提供。Claude Desktop（Mac・Windows・Linux X11）が対象です",
+  "source": "claude.com/changelog",
+  "icon": "desktop",
+  "narration": {
+    "hook": "どのアプリでも声で入力できる、Dictate with quick writeが公開されました。",
+    "what": "12月17日から、Claude Desktopで話した内容がカーソルの位置に入力されます。",
+    "steps": "使い方は3つ。設定でオンにして、キーを押し続けて、話すだけです。",
+    "forWho": "文章を声で書きたい人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  }
+}

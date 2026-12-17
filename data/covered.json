@@ -123,5 +123,11 @@
     "id": "20261217-0412",
     "feature": "Claude for PowerPoint のスライド並列作成",
     "source": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
+  },
+  {
+    "date": "2026-12-18",
+    "id": "20261218-0412",
+    "feature": "Dictate with quick write（どこでも音声入力）",
+    "source": "https://claude.com/changelog/dictate-with-quick-write"
   }
 ]
