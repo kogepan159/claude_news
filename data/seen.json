@@ -412,6 +412,13 @@
       "date": "2026-12-17",
       "found": "2026-12-18T06:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
+      "title": "Claude Data certified queries and live sharing now generally available",
+      "date": "2026-12-17",
+      "found": "2026-12-18T08:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
