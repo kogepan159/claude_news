@@ -354,6 +354,13 @@
       "date": "2026-12-16",
       "found": "2026-12-17T05:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "date": "2026-12-16",
+      "found": "2026-12-17T16:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
