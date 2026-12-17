@@ -375,6 +375,13 @@
       "date": "2026-12-15",
       "found": "2026-12-18T00:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://www.anthropic.com/conjectures",
+      "title": "Introducing Claude Conjectures",
+      "date": "2026-12-17",
+      "found": "2026-12-18T03:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
