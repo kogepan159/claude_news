@@ -398,6 +398,20 @@
       "found": "2026-12-18T05:12:00+09:00",
       "action": "posted",
       "id": "20261218-0512"
+    },
+    {
+      "url": "https://claude.com/changelog/smart-reports-mcp",
+      "title": "Smart Reports MCP is now available in beta",
+      "date": "2026-12-17",
+      "found": "2026-12-18T06:12:00+09:00",
+      "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta",
+      "title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+      "date": "2026-12-17",
+      "found": "2026-12-18T06:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
