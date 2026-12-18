@@ -493,6 +493,13 @@
       "date": "2026-12-18",
       "found": "2026-12-19T05:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+      "title": "Saved logins for Claude's browser tasks",
+      "date": "2026-12-18",
+      "found": "2026-12-19T06:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
