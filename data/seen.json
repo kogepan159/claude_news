@@ -500,6 +500,13 @@
       "date": "2026-12-18",
       "found": "2026-12-19T06:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+      "title": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+      "date": "2026-12-18",
+      "found": "2026-12-19T07:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
