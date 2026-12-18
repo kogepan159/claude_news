@@ -135,5 +135,11 @@
     "id": "20261218-0512",
     "feature": "Connect multiple Google accounts（Googleアカウントを複数接続）",
     "source": "https://claude.com/changelog/connect-multiple-google-accounts"
+  },
+  {
+    "date": "2026-12-18",
+    "id": "20261218-0912",
+    "feature": "Claude Sheets（一般提供）",
+    "source": "https://claude.com/changelog/claude-sheets-is-generally-available"
   }
 ]
