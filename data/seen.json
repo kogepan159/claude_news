@@ -464,6 +464,35 @@
       "found": "2026-12-19T04:12:00+09:00",
       "action": "posted",
       "id": "20261219-0412"
+    },
+    {
+      "url": "https://claude.com/changelog/secure-form-pins-and-api-keys",
+      "title": "You can now enter PINs and API keys in a secure form",
+      "date": "2026-12-18",
+      "found": "2026-12-19T05:12:00+09:00",
+      "action": "made",
+      "id": "20261219-0512"
+    },
+    {
+      "url": "https://claude.com/changelog/more-voice-and-dictation-languages",
+      "title": "More voice and dictation languages",
+      "date": "2026-12-17",
+      "found": "2026-12-19T05:12:00+09:00",
+      "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/project-tags-is-now-generally-available",
+      "title": "Project tags is now generally available",
+      "date": "2026-12-18",
+      "found": "2026-12-19T05:12:00+09:00",
+      "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/auto-mode-changes-february-16",
+      "title": "Auto mode changes on February 16, 2027",
+      "date": "2026-12-18",
+      "found": "2026-12-19T05:12:00+09:00",
+      "action": "queued"
     }
   ]
 }

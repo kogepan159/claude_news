@@ -153,5 +153,11 @@
     "id": "20261219-0412",
     "feature": "ライブ翻訳（会話を声で通訳）",
     "source": "https://claude.com/changelog/claude-translates-face-to-face-conversations"
+  },
+  {
+    "date": "2026-12-19",
+    "id": "20261219-0512",
+    "feature": "PINとAPIキーの安全な入力フォーム",
+    "source": "https://claude.com/changelog/secure-form-pins-and-api-keys"
   }
 ]
