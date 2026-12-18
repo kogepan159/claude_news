@@ -441,6 +441,21 @@
       "date": "2026-12-17",
       "found": "2026-12-18T10:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/claude-finds-verification-codes",
+      "title": "Have Claude find verification codes on Team plans",
+      "date": "2026-12-18",
+      "found": "2026-12-19T03:12:00+09:00",
+      "action": "made",
+      "id": "20261219-0312"
+    },
+    {
+      "url": "https://claude.com/changelog/government-usage-and-spend-views",
+      "title": "Usage and estimated spend views are now available in Claude for Government",
+      "date": "2026-12-17",
+      "found": "2026-12-19T03:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }

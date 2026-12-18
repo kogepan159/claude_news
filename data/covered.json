@@ -141,5 +141,11 @@
     "id": "20261218-0912",
     "feature": "Claude Sheets（一般提供）",
     "source": "https://claude.com/changelog/claude-sheets-is-generally-available"
+  },
+  {
+    "date": "2026-12-19",
+    "id": "20261219-0312",
+    "feature": "認証コードをClaudeが探す（Team向けGA）",
+    "source": "https://claude.com/changelog/claude-finds-verification-codes"
   }
 ]
