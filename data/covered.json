@@ -147,5 +147,11 @@
     "id": "20261219-0312",
     "feature": "認証コードをClaudeが探す（Team向けGA）",
     "source": "https://claude.com/changelog/claude-finds-verification-codes"
+  },
+  {
+    "date": "2026-12-19",
+    "id": "20261219-0412",
+    "feature": "ライブ翻訳（会話を声で通訳）",
+    "source": "https://claude.com/changelog/claude-translates-face-to-face-conversations"
   }
 ]
