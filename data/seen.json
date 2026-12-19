@@ -507,6 +507,27 @@
       "date": "2026-12-18",
       "found": "2026-12-19T07:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/personal-finance-privacy-mode",
+      "title": "Privacy mode for Personal Finance is now available",
+      "date": "2026-12-18",
+      "found": "2026-12-19T15:12:00+09:00",
+      "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/files-now-work-with-connectors",
+      "title": "Transfer files with connectors",
+      "date": "2026-12-18",
+      "found": "2026-12-19T15:12:00+09:00",
+      "action": "queued"
+    },
+    {
+      "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api",
+      "title": "Claude can now see images returned through the MCP connector",
+      "date": "2026-12-18",
+      "found": "2026-12-19T15:12:00+09:00",
+      "action": "queued"
     }
   ]
 }
