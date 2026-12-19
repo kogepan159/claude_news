@@ -528,6 +528,13 @@
       "date": "2026-12-18",
       "found": "2026-12-19T15:12:00+09:00",
       "action": "queued"
+    },
+    {
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "title": "Expanding our safeguards on AI research",
+      "date": "2026-12-18",
+      "found": "2026-12-19T18:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
