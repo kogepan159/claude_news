@@ -159,5 +159,11 @@
     "id": "20261219-0512",
     "feature": "PINとAPIキーの安全な入力フォーム",
     "source": "https://claude.com/changelog/secure-form-pins-and-api-keys"
+  },
+  {
+    "date": "2026-12-20",
+    "id": "20261220-0312",
+    "feature": "MCPサーバーからのスキル提供（一般提供）",
+    "source": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
   }
 ]

@@ -535,6 +535,14 @@
       "date": "2026-12-18",
       "found": "2026-12-19T18:12:00+09:00",
       "action": "skipped"
+    },
+    {
+      "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+      "title": "Skills from MCP servers are now generally available",
+      "date": "2026-12-18",
+      "found": "2026-12-20T03:12:00+09:00",
+      "action": "made",
+      "id": "20261220-0312"
     }
   ]
 }
