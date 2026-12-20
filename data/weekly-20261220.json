@@ -1,0 +1,211 @@
+{
+ "weekLabel": "12/14〜12/20",
+ "title": [
+  "Claude Design統合ほか",
+  "今週のClaude"
+ ],
+ "scenes": [
+  {
+   "id": "title",
+   "kind": "title",
+   "narration": "今週はVS Codeのターミナル参照やClaude Designの統合など、10個の新機能と、Claudeの販売パートナー開始などのニュースをまとめます。"
+  },
+  {
+   "id": "f1",
+   "kind": "feature",
+   "chapter": "VS Codeのターミナルを参照",
+   "title": "Claudeが直近のコマンドを見られる",
+   "date": "12/13 公開・提供中",
+   "plans": "VS Code拡張のClaude Code",
+   "points": [
+    "直近のコマンドと出力を参照",
+    "開いているタブのファイルも確認",
+    "権限ルールで参照をオフにできる"
+   ],
+   "icon": "code",
+   "source": "claude.com/changelog",
+   "narration": "VS Code拡張のClaudeが、直近のコマンドと出力、開いているタブを見られるようになりました。エラーを貼らずに、ビルド失敗の理由を聞けます。権限ルールで参照をオフにもできます。"
+  },
+  {
+   "id": "f2",
+   "kind": "feature",
+   "chapter": "ホーム画面ウィジェットを作成",
+   "title": "チャットで頼んでウィジェットを作る",
+   "date": "12/14 公開・ベータ",
+   "plans": "Pro・Max・Ultra",
+   "points": [
+    "モバイルアプリのチャットで依頼",
+    "アクセスを許可すると利用可能",
+    "利用量の上限に数えられる"
+   ],
+   "icon": "phone",
+   "source": "claude.com/changelog",
+   "narration": "モバイルアプリのチャットで頼むと、自分用のホーム画面ウィジェットを作れます。アクセスを許可すると使えます。iOS 26.4以降とAndroid 12以降が対象で、ベータです。"
+  },
+  {
+   "id": "f3",
+   "kind": "feature",
+   "chapter": "Claude Designがチャットの中に",
+   "title": "どのチャットからでもデザインを開始",
+   "date": "12/14 公開・提供中",
+   "plans": "全プラン（Free〜Enterprise）",
+   "points": [
+    "チャットやClaude Codeから開始",
+    "Artifactsページからも開始",
+    "新しいデザインは広いキャンバスで開く"
+   ],
+   "icon": "spark",
+   "source": "claude.com/changelog",
+   "narration": "Claude Designが、Claudeの中に組み込まれました。どのチャットからでも、Claude CodeやArtifactsページからもデザインを始められます。旧サイトは12月14日に終了し、旧チャットは移行されません。"
+  },
+  {
+   "id": "f4",
+   "kind": "feature",
+   "chapter": "Desktopのリモート接続（SSH）",
+   "title": "Claude CodeをリモートPCで動かす",
+   "date": "12/15 公開・提供中（GA）",
+   "plans": "Pro・Max・Ultra・Team・Enterprise",
+   "points": [
+    "環境セレクタを開く",
+    "「Add SSH connection」を選ぶ",
+    "リモートのフォルダを選ぶ"
+   ],
+   "icon": "desktop",
+   "source": "claude.com/changelog",
+   "narration": "Claude Desktopのコードタブで、自分で管理するリモートマシンでもClaude Codeを動かせるようになりました。環境セレクタからSSH接続を追加します。信頼できるマシンで使ってください。"
+  },
+  {
+   "id": "f5",
+   "kind": "feature",
+   "chapter": "Claude for Wordの変更履歴整理",
+   "title": "相手の修正案を一覧にして返す",
+   "date": "12/16 公開・提供中",
+   "plans": "Pro・Max・Team・Enterprise",
+   "points": [
+    "相手の修正にClaudeを使う",
+    "変更が追跡履歴で戻る",
+    "一覧で承認か却下を選ぶ"
+   ],
+   "icon": "doc",
+   "source": "claude.com/changelog",
+   "narration": "Claude for Wordが、相手の修正案を読み、変更を追跡履歴の一覧で返してくれます。一覧から承認か却下を選べるので、契約書などの修正の確認に向いています。"
+  },
+  {
+   "id": "f6",
+   "kind": "feature",
+   "chapter": "Googleアカウントを複数接続",
+   "title": "GmailやカレンダーをまとめてClaudeに",
+   "date": "12/16 公開・ベータ",
+   "plans": "Free・Pro・Max",
+   "points": [
+    "Gmail・カレンダー・Driveが対象",
+    "Customizeで別のアカウントを追加",
+    "全受信箱の検索や予定調整に"
+   ],
+   "icon": "mail",
+   "source": "claude.com/changelog",
+   "narration": "Gmail、Googleカレンダー、Driveを、複数のアカウントで接続できるようになりました。Customizeから別のアカウントを追加します。ベータで、各アプリで使えます。"
+  },
+  {
+   "id": "f7",
+   "kind": "feature",
+   "chapter": "Dictate with quick write",
+   "title": "どのアプリでも声で入力できる",
+   "date": "12/17 公開・ベータ",
+   "plans": "Free・Pro・Max・Ultra",
+   "points": [
+    "設定でDictate anywhereをオン",
+    "右Cmd/右Ctrlを押して話す",
+    "言い直しも整えて入力"
+   ],
+   "icon": "desktop",
+   "source": "claude.com/changelog",
+   "narration": "Claude Desktopで、キーを押して話すと、内容がカーソルの位置に入力されます。言い直しも整えてくれます。ベータで、Mac、Windows、Linux X11が対象です。"
+  },
+  {
+   "id": "f8",
+   "kind": "feature",
+   "chapter": "Claude Sheetsが一般提供",
+   "title": "チャットで数式つきの表計算を作る",
+   "date": "12/17 公開・提供中",
+   "plans": "全プラン（Free含む）",
+   "points": [
+    "コネクタのデータを一括で反映",
+    "スライダーで数値を試せる",
+    "グラフを言葉で指示できる"
+   ],
+   "icon": "doc",
+   "source": "claude.com/changelog",
+   "narration": "Claude Sheetsが一般提供になりました。チャットで頼むと、数式つきのスプレッドシートができます。Freeを含む全プランが対象です。Enterpriseは1月6日から既定でオンです。"
+  },
+  {
+   "id": "f9",
+   "kind": "feature",
+   "chapter": "2段階認証のコードを探す",
+   "title": "メールから認証コードを見つけて入力",
+   "date": "12/18 公開・提供中",
+   "plans": "Team・Pro・Max・Ultra",
+   "points": [
+    "サイトがコードを求める",
+    "コードのカードが表示される",
+    "「入力」か「自分で入力」を選ぶ"
+   ],
+   "icon": "shield",
+   "source": "claude.com/changelog",
+   "narration": "ブラウザ作業中にサイトが求める認証コードを、Claudeがメールなどから探します。承認すると入力まで任せられます。Enterpriseは2027年1月19日から既定でオンです。"
+  },
+  {
+   "id": "f10",
+   "kind": "feature",
+   "chapter": "MCPサーバーがスキルを提供",
+   "title": "ツールと一緒にスキルが届く",
+   "date": "12/18 公開・一般提供",
+   "plans": "Pro・Max・Ultra",
+   "points": [
+    "スキルは作業のやり方の指示",
+    "MCP接続で使える",
+    "Proなどは標準でオン"
+   ],
+   "icon": "spark",
+   "source": "claude.com/changelog",
+   "narration": "MCPサーバーが、ツールと一緒にスキルを提供できるようになり、一般提供が始まりました。MCPをつなぐだけで使えます。TeamとEnterpriseは初期オフで、2027年1月21日に標準オンになります。"
+  },
+  {
+   "id": "news",
+   "kind": "news",
+   "chapter": "今週のClaudeニュース",
+   "news": [
+    {
+     "title": "日本・韓国で販売パートナー開始",
+     "note": "Claude Partner Networkのリセラー。日本5社・韓国4社",
+     "source": "Anthropic（12/14）",
+     "url": "https://claude.com/resources/articles/introducing-reseller-program"
+    },
+    {
+     "title": "生物学の仮説カタログを公開",
+     "note": "Claude Conjectures。最大1億ドルの助成",
+     "source": "Anthropic（12/17）",
+     "url": "https://www.anthropic.com/conjectures"
+    },
+    {
+     "title": "機器操作の標準をArmなどと拡大",
+     "note": "Model Hardware Standard。研究プレビュー",
+     "source": "Anthropic（12/16）",
+     "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+    },
+    {
+     "title": "AI研究の安全策を拡大",
+     "note": "次のOpusから、LLMの事前学習の作業をブロック",
+     "source": "Anthropic（12/18）",
+     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    }
+   ],
+   "narration": "最後に今週のニュースです。Anthropicは12月14日、Claude Partner Networkの販売パートナー制度を日本と韓国で始めました。12月17日には、生物学の仮説を集めたClaude Conjecturesを公開し、最大1億ドルの助成を用意しています。12月16日にはArmなどと、AIが機器を操作する標準の拡大を発表しました。12月18日には、次のOpusからLLMの事前学習に関する作業をブロックする方針を示しました。"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "narration": "新機能が出たら、ショート動画ですぐ解説しています。よかったらチャンネル登録をお願いします。"
+  }
+ ]
+}

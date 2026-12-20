@@ -16,5 +16,29 @@
   "title": "能力の測り方を提案（事前学習ロス曲線を公開）",
   "source": "Anthropic",
   "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+ },
+ {
+  "date": "2026-12-20",
+  "title": "日本・韓国でClaude Partner Networkの販売パートナー開始",
+  "source": "Anthropic",
+  "url": "https://claude.com/resources/articles/introducing-reseller-program"
+ },
+ {
+  "date": "2026-12-20",
+  "title": "Claude Conjectures（生物学の仮説カタログと最大1億ドルの助成）",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/conjectures"
+ },
+ {
+  "date": "2026-12-20",
+  "title": "Model Hardware StandardをArm・HHMI Janeliaと拡大",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+ },
+ {
+  "date": "2026-12-20",
+  "title": "AI研究の安全策を拡大（次のOpusでLLM事前学習をブロック）",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
  }
 ]
