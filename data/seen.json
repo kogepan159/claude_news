@@ -543,6 +543,13 @@
       "found": "2026-12-20T03:12:00+09:00",
       "action": "posted",
       "id": "20261220-0312"
+    },
+    {
+      "url": "https://claude.com/changelog/also-shipped-december-14-2026",
+      "title": "Also shipped this week: December 14–18",
+      "date": "2026-12-19",
+      "found": "2026-12-20T14:12:00+09:00",
+      "action": "skipped"
     }
   ]
 }
