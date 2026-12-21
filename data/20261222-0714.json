@@ -1,0 +1,21 @@
+{
+  "dateLabel": "12/22（火）",
+  "released": "2026/12/21",
+  "status": "提供中",
+  "plans": "Pro・Max・Ultra・Team",
+  "hook": ["Claude Duetで", "モデルを選べる？"],
+  "what": ["Claude Duetの設定で", "モデルと effort を選べる"],
+  "steps": ["Claude Duetの設定を開く", "モデルと effort を選ぶ", "以降のチャットと作業に反映"],
+  "forWho": ["Duetで使うモデルを", "自分で決めたい人に"],
+  "caution": "Teamは組織の設定で許可された場合。選べるモデルはプランで変わります",
+  "source": "claude.com/changelog",
+  "icon": "spark",
+  "narration": {
+    "hook": "Claude Duetで、モデルを選べるようになりました。",
+    "what": "12月21日から、設定でモデルと推論の度合いである effort を選べます。",
+    "steps": "使い方は3つ。Duetの設定を開き、モデルと effort を選ぶと、以降のチャットと作業に反映されます。",
+    "forWho": "Duetで使うモデルを自分で決めたい人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  },
+  "readings": {"effort": "エフォート", "Duet": "デュエット"}
+}
