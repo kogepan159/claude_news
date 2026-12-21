@@ -1,0 +1,21 @@
+{
+  "dateLabel": "12/22（火）",
+  "released": "2026/12/21",
+  "status": "一般提供",
+  "plans": "有料プラン（Sonnet 5.6は無料も）",
+  "hook": ["Opus 5.6と", "Sonnet 5.6が登場？"],
+  "what": ["コーディングと仕事向けに", "5.5から改良された新モデル"],
+  "steps": ["Opusは長時間の複雑な作業に", "Sonnetは日常のコード・仕事に", "APIは claude-opus-5-6 など"],
+  "forWho": ["コードや資料づくりで", "Claudeを使う人に"],
+  "caution": "Enterpriseは初期オフ。管理者が設定で有効化",
+  "source": "claude.com/changelog",
+  "icon": "spark",
+  "narration": {
+    "hook": "Claude Opus 5.6とSonnet 5.6が公開されました。",
+    "what": "12月21日から、5.5よりコーディングと仕事向けに改良された新モデルが、一般提供になりました。",
+    "steps": "ポイントは3つ。Opusは長時間の複雑な作業に、Sonnetは日常のコードや仕事に向き、APIではモデルIDで指定できます。",
+    "forWho": "コードや資料づくりでClaudeを使う人に向いています。",
+    "end": "新機能が出たらすぐ解説します。フォローしてください。"
+  },
+  "readings": {"Opus": "オーパス", "Sonnet": "ソネット"}
+}
