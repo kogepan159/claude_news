@@ -177,5 +177,11 @@
     "id": "20261222-0714",
     "feature": "Claude Duetでモデル・effort選択",
     "source": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
+  },
+  {
+    "date": "2026-12-23",
+    "id": "20261223-0012",
+    "feature": "Projects can now message each other",
+    "source": "https://claude.com/changelog/projects-can-message-each-other"
   }
 ]
